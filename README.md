@@ -2,7 +2,7 @@ A Wisify Tech Solutions é uma startup inovadora na área da nutrição e saúde
 
 Este estágio decorrerá na sede da empresa, em regime totalmente presencial, proporcionando um ambiente privilegiado para a colaboração contínua com os restantes membros da equipa e, em particular, com o orientador Pedro Gomes. Durante o estágio, o estagiário será integrado nas sprints de desenvolvimento da empresa, participando ativamente nas reuniões semanais, que alternam entre sessões de planeamento e demonstração, seguindo metodologias ágeis.
 
-Fase 1: Compreensão do ambiente de desenvolvimento e planeamento
+Fase 1: Compreensão do ambiente de desenvolvimento e planeamento (semanas 1-3)
 
 Atividades:
 
@@ -14,7 +14,7 @@ Levantamento das necessidades dos utilizadores finais (profissionais de saúde e
 
 Desenho inicial de wireframes de baixa fidelidade para a interface de criação e gestão de exercícios e planos de exercício.
 
-Fase 2: Design da interface e modelação dos dados
+Fase 2: Design da interface e modelação dos dados (semanas 4-6)
 
 Atividades:
 
@@ -26,7 +26,7 @@ Comunicação com o backend para obtenção, armazenamento e validação dos dad
 
 Integração com estruturas de dados já existentes na plataforma Wisify.
 
-Fase 3: Desenvolvimento do construtor de exercícios e planos de exercício
+Fase 3: Desenvolvimento do construtor de exercícios e planos de exercício (semanas 7-14)
 
 Atividades:
 
@@ -38,7 +38,7 @@ Implementação da lógica de validação, tratamento e formatação dos dados i
 
 Integração com os endpoints do backend responsáveis pela criação, atualização e gestão dos planos de exercício.
 
-Fase 4: Implementações finais e entrega
+Fase 4: Implementações finais e entrega (semanas 15-19)
 
 Atividades:
 
