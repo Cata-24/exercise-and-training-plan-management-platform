@@ -25,6 +25,8 @@ export const TrainingPlan = ({
   onToggleDay = () => {},
   startDate = null,
   onStartDateChange = () => {},
+  notes = "",
+  onNotesChange = () => {},
 }) => {
   const theme = createAppTheme();
 
@@ -430,6 +432,8 @@ export const TrainingPlan = ({
           multiline
           rows={2}
           fullWidth
+          value={notes}
+          onChange={(e) => onNotesChange(e.target.value)}
           sx={{
             mt: 3,
             "& .MuiOutlinedInput-root": {

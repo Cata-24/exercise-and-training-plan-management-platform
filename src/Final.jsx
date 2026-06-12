@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import TrainingCardFinal from "./components/TrainingCardFinal.jsx";
 import trainings, { exercises, clients } from "./constants.js";
+import { generateTrainingPlanPDF } from "./utils/pdfGenerator.js";
 import {
   Box,
   Typography,
@@ -47,6 +48,9 @@ function Final() {
   const [clientInputValue, setClientInputValue] = useState("");
   const [planSchedule, setPlanSchedule] = useState({});
   const [planStartDates, setPlanStartDates] = useState({});
+  const [notes, setNotes] = useState("");
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+  const [trainingNotes, setTrainingNotes] = useState({});
 
   const handleToggleDay = (trainingId, phaseIndex, day) => {
     setPlanSchedule((prev) => {
@@ -65,7 +69,7 @@ function Final() {
     });
   };
 
-  const handleConfirmSetup = () => {
+  const handleConfirmSetup = async () => {
     if (!planName.trim()) {
       alert("Plan Name is mandatory.");
       return;
@@ -136,11 +140,62 @@ function Final() {
     };
 
     console.log("FINAL SETUP CONSOLIDATED:", finalSetup);
-    alert(
-      `Plan setup created successfully for client ${selectedClient.trim()}!`,
-    );
 
-    navigate("/App");
+    setIsGeneratingPDF(true);
+    try {
+      // Build full details for PDF generation
+      const pdfPlanDetails = {
+        planName: planName.trim(),
+        clientName: selectedClient.trim(),
+        notes: notes.trim(),
+        trainings: selectedTrainings.map((t) => {
+          const base = {
+            id: t.id,
+            name: t.name,
+            description: t.description,
+            duration: t.duration,
+            location: t.location,
+            startDate: planStartDates[t.id]
+              ? planStartDates[t.id].toString()
+              : null,
+            notes: trainingNotes[t.id] || "",
+          };
+          if (t.phases && t.phases.length > 0) {
+            return {
+              ...base,
+              phases: t.phases.map((phase, phaseIdx) => ({
+                name: phase.name,
+                description: phase.description,
+                durationWeeks: phase.durationWeeks || phase.duration,
+                weeklyFrequency: phase.weeklyFrequency || phase.frequency,
+                executionTime: phase.executionTime,
+                selectedDays: planSchedule[t.id]?.[phaseIdx] || [],
+                exercises: phase.exercises || [],
+              })),
+            };
+          } else {
+            return {
+              ...base,
+              selectedDays: planSchedule[t.id]?.["no-phase"] || [],
+              exercises: t.exercises || [],
+            };
+          }
+        }),
+      };
+
+      await generateTrainingPlanPDF(pdfPlanDetails);
+
+      alert(
+        `Plan setup created successfully and PDF downloaded for client ${selectedClient.trim()}!`,
+      );
+      navigate("/App");
+    } catch (error) {
+      console.error("Error generating PDF:", error);
+      alert("Plan created successfully, but there was an error generating the PDF.");
+      navigate("/App");
+    } finally {
+      setIsGeneratingPDF(false);
+    }
   };
 
   return (
@@ -371,6 +426,8 @@ function Final() {
                 multiline
                 rows={4}
                 fullWidth
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -417,6 +474,13 @@ function Final() {
                     [training.id]: date,
                   }))
                 }
+                notes={trainingNotes[training.id] || ""}
+                onNotesChange={(val) =>
+                  setTrainingNotes((prev) => ({
+                    ...prev,
+                    [training.id]: val,
+                  }))
+                }
                 onClose={() => {
                   setSelectedTrainings((prev) =>
                     prev.filter((t) => t.id !== training.id),
@@ -435,11 +499,14 @@ function Final() {
             <Button
               variant="contained"
               onClick={handleConfirmSetup}
+              disabled={isGeneratingPDF}
               sx={{
                 width: "100%",
                 maxWidth: 900,
                 mt: 2,
-                background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
+                background: isGeneratingPDF
+                  ? theme.palette.grey[700]
+                  : `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
                 color: "white",
                 borderRadius: "12px",
                 fontSize: "1rem",
@@ -449,13 +516,13 @@ function Final() {
                 boxShadow:
                   "0 4px 6px rgba(50,50,93,.11), 0 1px 3px rgba(0,0,0,.08)",
                 "&:hover": {
-                  background: theme.palette.accentHover,
-                  scale: 1.02,
+                  background: isGeneratingPDF ? theme.palette.grey[700] : theme.palette.accentHover,
+                  scale: isGeneratingPDF ? 1 : 1.02,
                 },
                 transition: "all 0.15s ease",
               }}
             >
-              Confirm & Setup Plan
+              {isGeneratingPDF ? "Generating PDF & Setting Up Plan..." : "Confirm & Setup Plan"}
             </Button>
           )}
         </Stack>
