@@ -343,11 +343,12 @@ function App() {
         <Stack spacing={2.5}>
           {/* Header Section */}
           <Stack
-            direction="row"
-            justifyContent="space-between"
-            alignItems="center"
+            direction={{ xs: "column", sm: "row" }}
+            alignItems={{ xs: "flex-start", sm: "center" }}
+            spacing={{ xs: 2, sm: 0 }}
+            sx={{ width: "100%", justifyContent: "space-between" }}
           >
-            <Box sx={{ flex: 1 }}>
+            <Box>
               <Typography
                 variant="h4"
                 fontWeight={700}
@@ -368,6 +369,7 @@ function App() {
             <Button
               sx={{
                 background: theme.palette.gradients.primary,
+                width: { xs: "100%", sm: "auto" },
                 "&:hover": {
                   scale: "1.02",
                   boxShadow: "0 6px 12px rgba(0,0,0,0.1)",
@@ -520,12 +522,13 @@ function App() {
                         <Box
                           sx={{
                             display: "flex",
+                            flexDirection: { xs: "column", sm: "row" },
                             justifyContent: "flex-start",
-                            alignItems: "center",
+                            alignItems: { xs: "flex-start", sm: "center" },
                             mb: 0.5,
-                            direction: "row",
-                            gap: 6,
+                            gap: { xs: 3, sm: 6 },
                             flexWrap: "wrap",
+                            width: "100%",
                           }}
                         >
                           <Box>
@@ -541,11 +544,13 @@ function App() {
                             >
                               Exercise type
                             </Typography>
-                            <Stack
-                              direction="row"
-                              spacing={1}
-                              flexWrap="wrap"
-                              useFlexGap
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                flexWrap: "wrap",
+                                gap: 1,
+                              }}
                             >
                               {EXERCISE_TYPES.map((opt) => (
                                 <Chip
@@ -577,7 +582,7 @@ function App() {
                                   }}
                                 />
                               ))}
-                            </Stack>
+                            </Box>
                           </Box>
                           {/* Sort by */}
                           <Box>
@@ -593,12 +598,14 @@ function App() {
                             >
                               Sort by
                             </Typography>
-                            <Stack
-                              direction="row"
-                              spacing={1}
-                              flexWrap="wrap"
-                              useFlexGap
-                              alignItems="center"
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                flexWrap: "wrap",
+                                gap: 1,
+                                alignItems: "center",
+                              }}
                             >
                               {SORT_OPTIONS.map(({ value, label }) => (
                                 <Chip
@@ -652,7 +659,7 @@ function App() {
                                   "&:hover": { bgcolor: "#181d1a" },
                                 }}
                               />
-                            </Stack>
+                            </Box>
                           </Box>
                         </Box>
                       </Box>
@@ -865,7 +872,7 @@ function App() {
           <Stack
             direction={{ xs: "column", lg: "row" }}
             spacing={4}
-            alignItems="flex-start"
+            alignItems={{ xs: "stretch", lg: "flex-start" }}
           >
             {/* Grid de Cartões */}
             <Box sx={{ flex: 1, width: "100%" }}>
@@ -932,7 +939,7 @@ function App() {
             {/* Painel Seletor Lateral */}
             <Card
               sx={{
-                width: { xs: "100%", sm: "300px", lg: "350px" },
+                width: { xs: "100%", lg: "350px" },
                 height: "fit-content",
                 maxHeight: "84vh",
                 display: "flex",

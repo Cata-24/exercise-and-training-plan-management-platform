@@ -74,17 +74,20 @@ export const ExerciseCard = ({
           }}
         >
           <Stack spacing={0} sx={{ width: "100%", flex: 1 }}>
-            {/* Title + button */}
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
+                flexDirection: "column",
                 justifyContent: "space-between",
+                height: "100%",
                 width: "100%",
+                flex: 1,
+                gap: 1.5,
               }}
             >
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+              {/* Top Section: Title + Description */}
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75, width: "100%" }}>
+                {/* Row 1: Title + View Icon */}
                 <Box
                   sx={{
                     display: "flex",
@@ -121,6 +124,38 @@ export const ExerciseCard = ({
                     <VisibilityIcon fontSize="small" />
                   </IconButton>
                 </Box>
+
+                {/* Row 2: Description (up to 3 lines clamp) */}
+                <Typography
+                  sx={{
+                    color: theme.palette.text.secondary,
+                    fontSize: "0.9rem",
+                    display: "-webkit-box",
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "normal",
+                    lineHeight: "1.3",
+                  }}
+                >
+                  {exercises?.description || "No description available"}
+                </Typography>
+              </Box>
+
+              {/* Bottom Section: Row 3: Metadata (Type & Target) + Add Button aligned vertically */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                  margin: 0,
+                  gap: 2,
+                }}
+              >
+                {/* Metadata Column */}
                 <Box
                   sx={{
                     display: "flex",
@@ -128,38 +163,16 @@ export const ExerciseCard = ({
                     gap: 1.5,
                     alignItems: "center",
                     justifyContent: "flex-start",
-                    width: "100%",
-                    margin: 0,
+                    flex: 1,
+                    minWidth: 0,
                   }}
                 >
                   <Typography
+                    noWrap
                     sx={{
                       color: theme.palette.text.secondary,
                       fontSize: "0.9rem",
-                    }}
-                  >
-                    {exercises?.description
-                      ? exercises.description
-                          .split(" ")
-                          .slice(0, 12)
-                          .join(" ") +
-                        (exercises.description.split(" ").length > 12
-                          ? "..."
-                          : "")
-                      : "No description available"}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: theme.palette.text.secondary,
-                      fontSize: "0.9rem",
-                    }}
-                  >
-                    •
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: theme.palette.text.secondary,
-                      fontSize: "0.9rem",
+                      minWidth: 0,
                     }}
                   >
                     {exercises?.exerciseType || "No type specified"}
@@ -173,122 +186,127 @@ export const ExerciseCard = ({
                     •
                   </Typography>
                   <Typography
+                    noWrap
                     sx={{
                       color: theme.palette.text.secondary,
                       fontSize: "0.9rem",
+                      minWidth: 0,
                     }}
                   >
                     {exercises?.targetBodyPart ||
                       "No target body part specified"}
                   </Typography>
                 </Box>
-              </Box>
-              {newTraining?.phases ? (
-                <>
-                  <ButtonGroup
-                    variant="contained"
-                    sx={{ borderRadius: "12px", zIndex: 3 }}
-                  >
-                    <Button
-                      size="small"
-                      ref={buttonRef}
-                      onClick={(e) => {
-                        setExpanded(e.currentTarget);
-                        setMenuWidth(e.currentTarget.offsetWidth);
-                      }}
-                      sx={{
-                        background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-                        color: "white",
-                        fontSize: "1rem",
-                        fontWeight: 500,
-                        textTransform: "none",
-                        boxShadow:
-                          "2px 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.55)",
-                        "&:hover": {
-                          background: theme.palette.accentHover,
-                          scale: 1.04,
-                        },
-                        transition: "all 0.15s ease",
-                        borderRadius: "12px",
-                        p: 1,
-                        px: 1.5,
-                        justifySelf: "space-between",
-                        gap: 1,
-                      }}
+
+                {/* Add Button */}
+                {newTraining?.phases ? (
+                  <>
+                    <ButtonGroup
+                      variant="contained"
+                      sx={{ borderRadius: "10px", zIndex: 3 }}
                     >
-                      Add to:
-                      <ArrowDropDownIcon />
-                    </Button>
-                  </ButtonGroup>
-                  <Menu
-                    anchorEl={expanded}
-                    open={Boolean(expanded)}
-                    onClose={() => setExpanded(null)}
-                    slotProps={{
-                      paper: {
-                        sx: {
-                          width: menuWidth || "auto",
-                          mt: 1,
-                          background: `linear-gradient(
-                      to right,
-                      ${alpha(theme.palette.primary.main, 1)},
-                      ${alpha(theme.palette.primary.dark, 1)}
-                      )`,
-                          boxShadow:
-                            "2px 4px 10px rgba(0, 0, 0, 0.55), 1px 2px 5px rgba(0, 0, 0, 0.55)",
-                          borderRadius: "12px",
-                        },
-                      },
-                    }}
-                  >
-                    {newTraining?.phases?.map((phase, index) => (
-                      <MenuItem
-                        key={index}
-                        onClick={() => {
-                          onUseExercise(exercises, index);
-                          setExpanded(null);
+                      <Button
+                        size="small"
+                        ref={buttonRef}
+                        onClick={(e) => {
+                          setExpanded(e.currentTarget);
+                          setMenuWidth(e.currentTarget.offsetWidth);
                         }}
                         sx={{
-                          color: "white !important",
-                          fontSize: "1rem",
+                          background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
+                          color: "white",
+                          fontSize: "0.9rem",
                           fontWeight: 500,
-                          background: "transparent !important",
+                          textTransform: "none",
+                          boxShadow:
+                            "2px 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.55)",
                           "&:hover": {
-                            background: `${theme.palette.accentHover} !important`,
+                            background: theme.palette.accentHover,
+                            scale: 1.04,
                           },
+                          transition: "all 0.15s ease",
+                          borderRadius: "10px",
+                          py: 0.75,
+                          px: 1.35,
+                          justifySelf: "space-between",
+                          gap: 0.75,
+                          whiteSpace: "nowrap",
                         }}
                       >
-                        Phase {index + 1}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </>
-              ) : (
-                // Botão simples
-                <Button
-                  size="small"
-                  onClick={() => onUseExercise(exercises)}
-                  sx={{
-                    background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-                    color: "white",
-                    fontSize: "1rem",
-                    fontWeight: 500,
-                    textTransform: "none",
-                    boxShadow:
-                      "2px 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.55)",
-                    "&:hover": {
-                      background: theme.palette.accentHover,
-                      scale: 1.04,
-                    },
-                    transition: "all 0.15s ease",
-                    borderRadius: "12px",
-                    p: 1,
-                    px: 1.5,
-                  }}
-                >
-                  Add
-                </Button>
-              )}
+                        Add to:
+                        <ArrowDropDownIcon />
+                      </Button>
+                    </ButtonGroup>
+                    <Menu
+                      anchorEl={expanded}
+                      open={Boolean(expanded)}
+                      onClose={() => setExpanded(null)}
+                      slotProps={{
+                        paper: {
+                          sx: {
+                            width: menuWidth || "auto",
+                            mt: 1,
+                            background: `linear-gradient(
+                        to right,
+                        ${alpha(theme.palette.primary.main, 1)},
+                        ${alpha(theme.palette.primary.dark, 1)}
+                        )`,
+                            boxShadow:
+                              "2px 4px 10px rgba(0, 0, 0, 0.55), 1px 2px 5px rgba(0, 0, 0, 0.55)",
+                            borderRadius: "12px",
+                          },
+                        },
+                      }}
+                    >
+                      {newTraining?.phases?.map((phase, index) => (
+                        <MenuItem
+                          key={index}
+                          onClick={() => {
+                            onUseExercise(exercises, index);
+                            setExpanded(null);
+                          }}
+                          sx={{
+                            color: "white !important",
+                            fontSize: "1rem",
+                            fontWeight: 500,
+                            background: "transparent !important",
+                            "&:hover": {
+                              background: `${theme.palette.accentHover} !important`,
+                            },
+                          }}
+                        >
+                          Phase {index + 1}
+                        </MenuItem>
+                      ))}
+                    </Menu>
+                  </>
+                ) : (
+                  <Button
+                    size="small"
+                    onClick={() => onUseExercise(exercises)}
+                    sx={{
+                      background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
+                      color: "white",
+                      fontSize: "0.9rem",
+                      fontWeight: 500,
+                      textTransform: "none",
+                      boxShadow:
+                        "2px 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.55)",
+                      "&:hover": {
+                        background: theme.palette.accentHover,
+                        scale: 1.04,
+                      },
+                      transition: "all 0.15s ease",
+                      borderRadius: "10px",
+                      py: 0.75,
+                      px: 1.35,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    Add
+                  </Button>
+                )}
+              </Box>
             </Box>
           </Stack>
         </CardContent>

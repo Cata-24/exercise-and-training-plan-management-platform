@@ -206,7 +206,8 @@ export const TrainingPlan = ({
             sx={{
               display: "flex",
               flexDirection: "row",
-              gap: 1.5,
+              flexWrap: "wrap",
+              gap: 1,
               alignItems: "center",
               justifyContent: "flex-start",
               width: "100%",
@@ -253,10 +254,10 @@ export const TrainingPlan = ({
             </Typography>
             <Box
               sx={{
-                display: "flex",
-                gap: 1,
-                flexWrap: "wrap",
-                justifyContent: "flex-start",
+                display: "grid",
+                gridTemplateColumns: "repeat(7, 1fr)",
+                gap: { xs: 0.5, sm: 1 },
+                width: "100%",
               }}
             >
               {[
@@ -271,6 +272,7 @@ export const TrainingPlan = ({
                 const isSelected = (selectedDays["no-phase"] || []).includes(
                   day,
                 );
+                const label = day.slice(0, 3);
                 return (
                   <Button
                     key={day}
@@ -278,13 +280,13 @@ export const TrainingPlan = ({
                     variant={isSelected ? "contained" : "outlined"}
                     size="small"
                     sx={{
-                      minWidth: 36,
-                      width: 36,
-                      height: 36,
-                      borderRadius: "50%",
+                      minWidth: 0,
+                      width: "100%",
+                      height: { xs: 32, sm: 36 },
+                      borderRadius: "10px",
                       textTransform: "none",
                       fontWeight: 600,
-                      fontSize: "0.75rem",
+                      fontSize: { xs: "0.65rem", sm: "0.75rem", md: "0.8rem" },
                       p: 0,
                       backgroundColor: isSelected
                         ? theme.palette.primary.main
@@ -299,15 +301,13 @@ export const TrainingPlan = ({
                         backgroundColor: isSelected
                           ? theme.palette.primary.dark
                           : "rgba(255, 255, 255, 0.05)",
-                        borderColor: isSelected
-                          ? theme.palette.primary.main
-                          : theme.palette.primary.main,
+                        borderColor: theme.palette.primary.main,
                         scale: 1.05,
                       },
                       transition: "all 0.15s ease",
                     }}
                   >
-                    {day}
+                    {label}
                   </Button>
                 );
               })}
@@ -376,17 +376,17 @@ export const TrainingPlan = ({
         <Box
           sx={{
             display: "flex",
-            alignItems: "center",
-            flexDirection: "row",
-            gap: 1,
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "stretch", sm: "center" },
+            gap: 2,
             justifyContent: "space-between",
+            mt: 3,
           }}
         >
           <Box>
             <Typography
               variant="body1"
               sx={{
-                mt: 3,
                 mb: 0.5,
                 color: theme.palette.primary.lighter,
               }}
@@ -407,12 +407,14 @@ export const TrainingPlan = ({
             variant="outlined"
             size="medium"
             sx={{
-              mt: 1.5,
+              mt: { xs: 0.5, sm: 1.5 },
               textTransform: "none",
               fontWeight: 600,
               fontSize: "0.9rem",
               color: theme.palette.primary.lighter,
               borderColor: theme.palette.primary.lighter,
+              flexShrink: 0,
+              width: { xs: "100%", sm: "auto" },
               "&:hover": {
                 backgroundColor: "transparent",
                 color: theme.palette.primary.main,

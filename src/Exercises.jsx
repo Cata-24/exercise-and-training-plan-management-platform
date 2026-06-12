@@ -431,7 +431,8 @@ function App() {
           <Stack
             direction={{ xs: "column", lg: "row" }}
             spacing={4}
-            alignItems="flex-start"
+            alignItems={{ xs: "stretch", lg: "flex-start" }}
+            sx={{ width: "100%" }}
           >
             <Stack spacing={2} sx={{ flex: 1, width: "100%" }}>
               <Card sx={{ backgroundColor: "#202020", p: 2 }}>
@@ -603,10 +604,11 @@ function App() {
                     <Box
                       sx={{
                         display: "flex",
-                        flexDirection: "row",
-                        gap: 4,
+                        flexDirection: { xs: "column", sm: "row" },
+                        gap: { xs: 3, sm: 4 },
                         flexWrap: "wrap",
                         mt: 1,
+                        width: "100%",
                       }}
                     >
                       {/* Exercise Type */}
@@ -623,11 +625,13 @@ function App() {
                         >
                           Exercise type
                         </Typography>
-                        <Stack
-                          direction="row"
-                          spacing={1}
-                          flexWrap="wrap"
-                          useFlexGap
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            flexWrap: "wrap",
+                            gap: 1,
+                          }}
                         >
                           {EXERCISE_TYPES.map((opt) => (
                             <Chip
@@ -659,7 +663,7 @@ function App() {
                               }}
                             />
                           ))}
-                        </Stack>
+                        </Box>
                       </Box>
                       {/* Target Body Part */}
                       <Box>
@@ -678,11 +682,13 @@ function App() {
                         >
                           Target body part
                         </Typography>
-                        <Stack
-                          direction="row"
-                          spacing={1}
-                          flexWrap="wrap"
-                          useFlexGap
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            flexWrap: "wrap",
+                            gap: 1,
+                          }}
                         >
                           {TARGET_BODY_PARTS.map((opt) => (
                             <Chip
@@ -714,7 +720,7 @@ function App() {
                               }}
                             />
                           ))}
-                        </Stack>
+                        </Box>
                       </Box>
                     </Box>
                   </>
@@ -791,7 +797,7 @@ function App() {
             {/* Painel Seletor Lateral */}
             <Card
               sx={{
-                width: { xs: "100%", sm: "300px", lg: "350px" },
+                width: { xs: "100%", sm: "100%", md: "100%", lg: "350px" },
                 height: "fit-content",
                 maxHeight: "84vh",
                 display: "flex",

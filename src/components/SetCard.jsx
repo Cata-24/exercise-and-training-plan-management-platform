@@ -21,8 +21,8 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
         display: "flex",
         alignItems: "center",
         py: 1,
-        px: 2,
-        gap: 1.5,
+        px: { xs: 1, md: 2 },
+        gap: { xs: 0.5, md: 1.5 },
         background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
         boxShadow:
           "4px 4px 10px rgba(0, 0, 0, .1), -4px -4px 10px rgba(0, 0, 0, .1)",
@@ -31,7 +31,11 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
     >
       <Typography
         variant="body2"
-        sx={{ fontWeight: 600, fontSize: "0.8rem", flex: 2 }}
+        sx={{
+          fontWeight: 600,
+          fontSize: { xs: "0.7rem", md: "0.8rem" },
+          flex: 2,
+        }}
       >
         Set {index + 1}
       </Typography>
@@ -40,10 +44,10 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           display: "flex",
           alignItems: "center",
           flexDirection: "row",
-          gap: 1,
+          gap: { xs: 0.5, md: 1 },
           flex: 3,
           justifyContent: "flex-start",
-          flexWrap: "wrap",
+          flexWrap: "nowrap",
         }}
       >
         <TextField
@@ -51,16 +55,22 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           onChange={(e) => onChange("repsMin", e.target.value)}
           size="small"
           sx={{
-            width: 65,
+            width: { xs: 34, md: 55 },
             "& .MuiOutlinedInput-root": {
               backgroundColor: "white",
               color: "black",
+              height: { xs: 28, md: 40 },
+            },
+            "& input": {
+              textAlign: "center",
+              padding: { xs: "2px 0", md: "8.5px 14px" },
+              fontSize: { xs: "0.8rem", md: "0.9rem" },
             },
           }}
         />
         <Typography
           variant="body2"
-          sx={{ fontWeight: 600, fontSize: "0.8rem" }}
+          sx={{ fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}
         >
           -
         </Typography>
@@ -69,16 +79,26 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           onChange={(e) => onChange("repsMax", e.target.value)}
           size="small"
           sx={{
-            width: 65,
+            width: { xs: 34, md: 55 },
             "& .MuiOutlinedInput-root": {
               backgroundColor: "white",
               color: "black",
+              height: { xs: 28, md: 40 },
+            },
+            "& input": {
+              textAlign: "center",
+              padding: { xs: "2px 0", md: "8.5px 14px" },
+              fontSize: { xs: "0.8rem", md: "0.9rem" },
             },
           }}
         />
         <Typography
           variant="body2"
-          sx={{ fontWeight: 600, fontSize: "0.8rem" }}
+          sx={{
+            display: { xs: "none", md: "block" },
+            fontWeight: 600,
+            fontSize: { xs: "0.7rem", md: "0.8rem" },
+          }}
         >
           reps
         </Typography>
@@ -88,7 +108,7 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           display: "flex",
           alignItems: "center",
           flexDirection: "row",
-          gap: 1,
+          gap: { xs: 0.5, md: 1 },
           flex: 2,
           justifyContent: "flex-start",
         }}
@@ -99,16 +119,26 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           onChange={(e) => onChange("weight", e.target.value)}
           size="small"
           sx={{
-            width: 65,
+            width: { xs: 34, md: 65 },
             "& .MuiOutlinedInput-root": {
               backgroundColor: "white",
               color: "black",
+              height: { xs: 28, md: 40 },
+            },
+            "& input": {
+              textAlign: "center",
+              padding: { xs: "2px 0", md: "8.5px 14px" },
+              fontSize: { xs: "0.8rem", md: "0.9rem" },
             },
           }}
         />
         <Typography
           variant="body2"
-          sx={{ fontWeight: 600, fontSize: "0.8rem" }}
+          sx={{
+            display: { xs: "none", md: "block" },
+            fontWeight: 600,
+            fontSize: { xs: "0.7rem", md: "0.8rem" },
+          }}
         >
           kg
         </Typography>
@@ -118,7 +148,7 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           display: "flex",
           alignItems: "center",
           flexDirection: "row",
-          gap: 1,
+          gap: { xs: 0.5, md: 1 },
           flex: 2,
           justifyContent: "flex-start",
         }}
@@ -128,16 +158,26 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           onChange={(e) => onChange("restTime", e.target.value)}
           size="small"
           sx={{
-            width: 65,
+            width: { xs: 34, md: 65 },
             "& .MuiOutlinedInput-root": {
               backgroundColor: "white",
               color: "black",
+              height: { xs: 28, md: 40 },
+            },
+            "& input": {
+              textAlign: "center",
+              padding: { xs: "2px 0", md: "8.5px 14px" },
+              fontSize: { xs: "0.8rem", md: "0.9rem" },
             },
           }}
         />
         <Typography
           variant="body2"
-          sx={{ fontWeight: 600, fontSize: "0.8rem" }}
+          sx={{
+            display: { xs: "none", md: "block" },
+            fontWeight: 600,
+            fontSize: { xs: "0.7rem", md: "0.8rem" },
+          }}
         >
           sec
         </Typography>
@@ -147,7 +187,11 @@ export const SetCard = ({ set, index, onChange, onRemove, canRemove }) => {
           <IconButton
             size="small"
             onClick={onRemove}
-            sx={{ color: "white", transition: "all 0.2s", "&:hover": { color: "#f44336", scale: 1.1 } }}
+            sx={{
+              color: "white",
+              transition: "all 0.2s",
+              "&:hover": { color: "#f44336", scale: 1.1 },
+            }}
           >
             <DeleteOutlineIcon fontSize="small" />
           </IconButton>

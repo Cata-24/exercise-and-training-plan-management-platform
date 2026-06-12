@@ -61,58 +61,117 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
         display: "flex",
         alignItems: "center",
         py: 1,
-        px: 2,
-        gap: 1.5,
+        px: { xs: 1, md: 2 },
+        gap: { xs: 0.5, md: 1.5 },
         background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
         boxShadow: "4px 4px 10px rgba(0, 0, 0, .1), -4px -4px 10px rgba(0, 0, 0, .1)",
         borderRadius: 2,
         color: "white",
       }}
     >
-      <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.8rem", flex: 2 }}>
+      <Typography
+        variant="body2"
+        sx={{
+          fontWeight: 600,
+          fontSize: { xs: "0.7rem", md: "0.8rem" },
+          flex: 2,
+        }}
+      >
         Set {index + 1}
       </Typography>
 
       {isEditing ? (
         <>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, flex: 3, justifyContent: "flex-start", flexWrap: "nowrap" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, md: 1 }, flex: 3, justifyContent: "flex-start", flexWrap: "nowrap" }}>
             <TextField
               value={repsMin}
               onChange={(e) => setRepsMin(e.target.value)}
               size="small"
-              sx={{ width: 50, "& .MuiOutlinedInput-root": { backgroundColor: "white", color: "black", height: 32 } }}
+              sx={{
+                width: { xs: 32, md: 45 },
+                "& .MuiOutlinedInput-root": {
+                  backgroundColor: "white",
+                  color: "black",
+                  height: 32,
+                  borderRadius: "6px",
+                },
+                "& input": {
+                  textAlign: "center",
+                  padding: "4px 0",
+                  fontSize: { xs: "0.8rem", md: "0.9rem" },
+                },
+              }}
             />
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.8rem" }}>-</Typography>
+            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>-</Typography>
             <TextField
               value={repsMax}
               onChange={(e) => setRepsMax(e.target.value)}
               size="small"
-              sx={{ width: 50, "& .MuiOutlinedInput-root": { backgroundColor: "white", color: "black", height: 32 } }}
+              sx={{
+                width: { xs: 32, md: 45 },
+                "& .MuiOutlinedInput-root": {
+                  backgroundColor: "white",
+                  color: "black",
+                  height: 32,
+                  borderRadius: "6px",
+                },
+                "& input": {
+                  textAlign: "center",
+                  padding: "4px 0",
+                  fontSize: { xs: "0.8rem", md: "0.9rem" },
+                },
+              }}
             />
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.8rem" }}>reps</Typography>
+            <Typography variant="body2" sx={{ display: { xs: "none", md: "block" }, fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>reps</Typography>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, flex: 2, justifyContent: "flex-start" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, md: 1 }, flex: 2, justifyContent: "flex-start" }}>
             <TextField
               value={weight}
               onChange={(e) => setWeight(e.target.value)}
               size="small"
-              sx={{ width: 50, "& .MuiOutlinedInput-root": { backgroundColor: "white", color: "black", height: 32 } }}
+              sx={{
+                width: { xs: 32, md: 50 },
+                "& .MuiOutlinedInput-root": {
+                  backgroundColor: "white",
+                  color: "black",
+                  height: 32,
+                  borderRadius: "6px",
+                },
+                "& input": {
+                  textAlign: "center",
+                  padding: "4px 0",
+                  fontSize: { xs: "0.8rem", md: "0.9rem" },
+                },
+              }}
             />
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.8rem" }}>kg</Typography>
+            <Typography variant="body2" sx={{ display: { xs: "none", md: "block" }, fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>kg</Typography>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, flex: 2, justifyContent: "flex-start" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, md: 1 }, flex: 2, justifyContent: "flex-start" }}>
             <TextField
               value={restTime}
               onChange={(e) => setRestTime(e.target.value)}
               size="small"
-              sx={{ width: 50, "& .MuiOutlinedInput-root": { backgroundColor: "white", color: "black", height: 32 } }}
+              sx={{
+                width: { xs: 32, md: 50 },
+                "& .MuiOutlinedInput-root": {
+                  backgroundColor: "white",
+                  color: "black",
+                  height: 32,
+                  borderRadius: "6px",
+                },
+                "& input": {
+                  textAlign: "center",
+                  padding: "4px 0",
+                  fontSize: { xs: "0.8rem", md: "0.9rem" },
+                },
+              }}
             />
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.8rem" }}>sec</Typography>
+            <Typography variant="body2" sx={{ display: { xs: "none", md: "block" }, fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>sec</Typography>
           </Box>
 
-          <Box sx={{ flex: 1.5, display: "flex", justifyContent: "flex-end", gap: 0.5 }}>
+          <Box sx={{ width: { xs: 65, md: 80 }, display: "flex", justifyContent: "flex-end", gap: 0.5, flexShrink: 0 }}>
             <IconButton size="small" onClick={handleSave} sx={{ color: "#4caf50", "&:hover": { scale: 1.1 } }}>
               <CheckIcon fontSize="small" />
             </IconButton>
@@ -123,17 +182,42 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
         </>
       ) : (
         <>
-          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.85rem", flex: 3, ml: 0.5 }}>
-            {set.repsMin && set.repsMax ? `${set.repsMin} - ${set.repsMax} reps` : (set.repsMin || set.repsMax ? `${set.repsMin || set.repsMax} reps` : "——")}
+          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.75rem", md: "0.85rem" }, flex: 3, ml: 0.5 }}>
+            {set.repsMin && set.repsMax ? (
+              <>
+                {set.repsMin} - {set.repsMax}
+                <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>reps</Box>
+              </>
+            ) : (
+              set.repsMin || set.repsMax ? (
+                <>
+                  {set.repsMin || set.repsMax}
+                  <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>reps</Box>
+                </>
+              ) : "——"
+            )}
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.85rem", flex: 2, ml: 1 }}>
-            {set.weight ? `${set.weight} kg` : `—— kg`}
+          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.75rem", md: "0.85rem" }, flex: 2, ml: { xs: 0.5, md: 1 } }}>
+            {set.weight ? (
+              <>
+                {set.weight}
+                <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>kg</Box>
+                <Box component="span" sx={{ display: { xs: "inline", md: "none" }, ml: 0.5 }}>kg</Box>
+                
+              </>
+            ) : `——`}
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.85rem", flex: 2, ml: 0.5 }}>
-            {set.restTime ? `${set.restTime} sec` : " —— sec"}
+          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.75rem", md: "0.85rem" }, flex: 2, ml: 0.5 }}>
+            {set.restTime ? (
+              <>
+                {set.restTime}
+                <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>sec</Box>
+                <Box component="span" sx={{ display: { xs: "inline", md: "none" }, ml: 0.5 }}>s</Box>
+              </>
+            ) : " ——"}
           </Typography>
 
-          <Box sx={{ flex: 1.5, display: "flex", justifyContent: "flex-end", gap: 0.5 }}>
+          <Box sx={{ width: { xs: 65, md: 80 }, display: "flex", justifyContent: "flex-end", gap: 0.5, flexShrink: 0 }}>
             <IconButton
               size="small"
               onClick={() => setIsEditing(true)}
@@ -186,20 +270,32 @@ const OverviewExerciseSetCard = ({ exercise, onSetsChange, onRemove }) => {
         </Box>
 
         {/* Type + Target + Total Sets */}
-        <Box sx={{ display: "flex", flexDirection: "row", gap: 2, alignItems: "center", justifyContent: "space-between", borderBottom: `1px solid ${theme.palette.grey[600]}`, pb: 3, pt: 1 }}>
-           <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center", pl: 2 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: { xs: 1, md: 2 },
+            alignItems: { xs: "flex-start", md: "center" },
+            justifyContent: "space-between",
+            borderBottom: `1px solid ${theme.palette.grey[600]}`,
+            pb: { xs: 2, md: 3 },
+            pt: 1,
+            px: { xs: 2, md: 0 },
+          }}
+        >
+          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center", pl: { xs: 0, md: 2 } }}>
             <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}>Type:</Typography>
             <Typography variant="body2" sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}>
               {exercise?.exerciseType || "No information"}
             </Typography>
           </Box>
-           <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center" }}>
+          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center" }}>
             <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}>Target Body Part:</Typography>
             <Typography variant="body2" sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}>
               {exercise?.targetBodyPart || "No information"}
             </Typography>
           </Box>
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center", pr: 2 }}>
+          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center", pr: { xs: 0, md: 2 } }}>
             <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}>Total Sets:</Typography>
             <Typography variant="body2" sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}>
               {exercise.sets?.length || 0} {exercise.sets?.length === 1 ? "set" : "sets"}
@@ -214,12 +310,30 @@ const OverviewExerciseSetCard = ({ exercise, onSetsChange, onRemove }) => {
           </Typography>
 
           {/* Header row */}
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 1.5, alignItems: "center", justifyContent: "space-between" }}>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", ml: 2, flex: 2 }}>Set</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 3, textAlign: "flex-start" }}>Reps Range</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2, textAlign: "flex-start" }}>Weight</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2, textAlign: "flex-start" }}>Rest Time</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", mr: 2, flex: 1.5 }}></Typography>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              px: { xs: 1, md: 2 },
+              gap: { xs: 0.5, md: 1.5 },
+              alignItems: "center",
+              width: "100%",
+            }}
+          >
+            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2 }}>Set</Typography>
+            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 3, textAlign: "flex-start" }}>
+              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Reps</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Reps Range</Box>
+            </Typography>
+            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2, textAlign: "flex-start" }}>
+              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Weight</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Weight</Box>
+            </Typography>
+            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2, textAlign: "flex-start" }}>
+              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Rest</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Rest Time</Box>
+            </Typography>
+            <Box sx={{ width: { xs: 65, md: 80 }, flexShrink: 0 }} />
           </Box>
 
           {/* Sets */}
@@ -521,19 +635,19 @@ function SetsOverview() {
                   <Box
                     sx={{
                       display: "flex",
-                      alignItems: "center",
-                      gap: 1,
-                      mb: 1,
                       flexDirection: "row",
                       flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: 1,
                       justifyContent: "space-between",
                       width: "100%",
+                      mb: 1,
                     }}
                   >
-                    <Typography variant="h6" sx={{ color: theme.palette.primary.main, fontWeight: 700, mb: 0.5 }}>
+                    <Typography variant="h6" sx={{ color: theme.palette.primary.main, fontWeight: 700 }}>
                       Phase {phaseIndex + 1} - {phase.name || `Phase ${phaseIndex + 1}`}
                     </Typography>
-                    <Box sx={{ display: "flex", flexDirection: "row", alignItems: "flex-end" }}>
+                    <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
                       <Typography variant="body2" sx={{ color: theme.palette.primary.main }}>
                         Duration:
                       </Typography>
@@ -545,16 +659,18 @@ function SetsOverview() {
                   <Box
                     sx={{
                       display: "flex",
-                      alignItems: "center",
-                      mb: 2,
                       flexDirection: "row",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: 1.5,
                       justifyContent: "space-between",
                       width: "100%",
                       position: "relative",
                       minHeight: "24px",
+                      mb: 2,
                     }}
                   >
-                    <Box sx={{ maxWidth: "60%" }}>
+                    <Box sx={{ flex: "1 1 200px", minWidth: 0 }}>
                       {phase.description && (
                         <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
                           {phase.description}

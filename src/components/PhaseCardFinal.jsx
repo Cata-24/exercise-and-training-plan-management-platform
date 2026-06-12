@@ -79,8 +79,10 @@ export const PhaseCardFinal = ({
                 sx={{
                   display: "flex",
                   flexDirection: "row",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
                   alignItems: "center",
+                  gap: 1,
                 }}
               >
                 <Typography
@@ -101,8 +103,7 @@ export const PhaseCardFinal = ({
                     flexDirection: "row",
                     flexWrap: "wrap",
                     gap: 1,
-                    justifyContent: "flex-end",
-                    maxWidth: "40%",
+                    justifyContent: { xs: "flex-start", sm: "flex-end" },
                   }}
                 >
                   {phase?.exercises?.map((e, index) => {
@@ -132,26 +133,32 @@ export const PhaseCardFinal = ({
                 sx={{
                   display: "flex",
                   flexDirection: "row",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 1.5,
                   mt: 0.5,
                 }}
               >
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: theme.palette.primary.lighter,
-                    maxWidth: "60%",
-                  }}
-                >
-                  {phase?.description
-                    ? phase.description
-                    : "No description given"}
-                </Typography>
+                <Box sx={{ flex: "1 1 200px", minWidth: 0 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: theme.palette.primary.lighter,
+                    }}
+                  >
+                    {phase?.description
+                      ? phase.description
+                      : "No description given"}
+                  </Typography>
+                </Box>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
+                    flexWrap: "wrap",
                     gap: 1.5,
+                    alignItems: "center",
                   }}
                 >
                   <Typography
@@ -201,15 +208,16 @@ export const PhaseCardFinal = ({
               </Typography>
               <Box
                 sx={{
-                  display: "flex",
-                  gap: 1,
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(7, 1fr)",
+                  gap: { xs: 0.5, sm: 1 },
+                  width: "100%",
                 }}
               >
                 {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(
                   (day) => {
                     const isSelected = selectedDays.includes(day);
+                    const label = day.slice(0, 3);
                     return (
                       <Button
                         key={day}
@@ -217,13 +225,13 @@ export const PhaseCardFinal = ({
                         variant={isSelected ? "contained" : "outlined"}
                         size="small"
                         sx={{
-                          minWidth: 36,
-                          width: 100,
-                          height: 36,
-                          borderRadius: "12px",
+                          minWidth: 0,
+                          width: "100%",
+                          height: { xs: 32, sm: 36 },
+                          borderRadius: "10px",
                           textTransform: "none",
                           fontWeight: 600,
-                          fontSize: "0.75rem",
+                          fontSize: { xs: "0.65rem", sm: "0.75rem", md: "0.8rem" },
                           p: 0,
                           backgroundColor: isSelected
                             ? theme.palette.primary.main
@@ -238,15 +246,13 @@ export const PhaseCardFinal = ({
                             backgroundColor: isSelected
                               ? theme.palette.primary.dark
                               : "rgba(255, 255, 255, 0.05)",
-                            borderColor: isSelected
-                              ? theme.palette.primary.main
-                              : theme.palette.primary.main,
+                            borderColor: theme.palette.primary.main,
                             scale: 1.05,
                           },
                           transition: "all 0.15s ease",
                         }}
                       >
-                        {day}
+                        {label}
                       </Button>
                     );
                   },

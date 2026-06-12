@@ -104,13 +104,14 @@ export const ExerciseSet = ({
         <Box
           sx={{
             display: "flex",
-            flexDirection: "row",
-            gap: 2,
-            alignItems: "center",
+            flexDirection: { xs: "column", md: "row" },
+            gap: { xs: 1, md: 2 },
+            alignItems: { xs: "flex-start", md: "center" },
             justifyContent: "space-between",
             borderBottom: `1px solid ${theme.palette.grey[600]}`,
-            pb: 3,
+            pb: { xs: 2, md: 3 },
             pt: 1,
+            px: { xs: 2, md: 0 },
           }}
         >
           <Box
@@ -119,7 +120,7 @@ export const ExerciseSet = ({
               flexDirection: "row",
               gap: 0.5,
               alignItems: "center",
-              pl: 2,
+              pl: { xs: 0, md: 2 },
             }}
           >
             <Typography
@@ -194,7 +195,7 @@ export const ExerciseSet = ({
               flexDirection: "row",
               gap: 0.5,
               alignItems: "center",
-              pr: 2,
+              pr: { xs: 0, md: 2 },
             }}
           >
             <Typography
@@ -211,7 +212,7 @@ export const ExerciseSet = ({
             </Typography>
           </Box>
         </Box>
-
+ 
         {/* Series */}
         <Stack spacing={1} sx={{ mt: 2, width: "90%", alignSelf: "center" }}>
           <Typography
@@ -220,15 +221,16 @@ export const ExerciseSet = ({
           >
             Series Configuration
           </Typography>
-
+ 
           {/* Header row */}
           <Box
             sx={{
               display: "flex",
               flexDirection: "row",
-              gap: 1.5,
+              px: { xs: 1, md: 2 },
+              gap: { xs: 0.5, md: 1.5 },
               alignItems: "center",
-              justifyContent: "space-between",
+              width: "100%",
             }}
           >
             <Typography
@@ -236,7 +238,6 @@ export const ExerciseSet = ({
               sx={{
                 color: theme.palette.grey[600],
                 fontSize: "0.80rem",
-                ml: 2,
                 flex: 2,
               }}
             >
@@ -251,7 +252,8 @@ export const ExerciseSet = ({
                 textAlign: "flex-start",
               }}
             >
-              Reps Range
+              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Reps</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Reps Range</Box>
             </Typography>
             <Typography
               variant="body2"
@@ -262,7 +264,8 @@ export const ExerciseSet = ({
                 textAlign: "flex-start",
               }}
             >
-              Weight
+              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Weight</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Weight</Box>
             </Typography>
             <Typography
               variant="body2"
@@ -273,14 +276,14 @@ export const ExerciseSet = ({
                 textAlign: "flex-start",
               }}
             >
-              Rest Time
+              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Rest</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Rest Time</Box>
             </Typography>
             <Typography
               variant="body2"
               sx={{
                 color: theme.palette.grey[600],
                 fontSize: "0.80rem",
-                mr: 2,
                 flex: 1,
               }}
             ></Typography>

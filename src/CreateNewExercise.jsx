@@ -267,7 +267,6 @@ function CreateNewExercise() {
                       sx={{
                         display: "flex",
                         gap: 2,
-                        mb: 1,
                         flexWrap: "wrap",
                         width: "100%",
                         justifyContent: "center",
@@ -329,16 +328,6 @@ function CreateNewExercise() {
                         control={<Radio />}
                         label="Arms"
                       />
-                    </Box>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        gap: 2,
-                        flexWrap: "wrap",
-                        width: "100%",
-                        justifyContent: "center",
-                      }}
-                    >
                       <FormControlLabel
                         value="core"
                         sx={{

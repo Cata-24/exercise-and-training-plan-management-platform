@@ -435,13 +435,13 @@ function Sets() {
                     <Box
                       sx={{
                         display: "flex",
-                        alignItems: "center",
-                        gap: 1,
-                        mb: 1,
                         flexDirection: "row",
                         flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: 1,
                         justifyContent: "space-between",
                         width: "100%",
+                        mb: 1,
                       }}
                     >
                       <Typography
@@ -449,58 +449,56 @@ function Sets() {
                         sx={{
                           color: theme.palette.primary.main,
                           fontWeight: 700,
-                          mb: 0.5,
                         }}
                       >
                         Phase {phaseIndex + 1} -{" "}
                         {phase.name || `Phase ${phaseIndex + 1}`}
                       </Typography>
-                      <Box sx={{ display: "flex", flexDirection: "row", alignItems: "flex-end" }}>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color: theme.palette.primary.main,
-                        }}
-                      >
-                        Duration: 
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color: theme.palette.text.secondary,
-                          ml: 0.5,
-                        }}
-                      >
-                        {`${phase?.durationWeeks} weeks` || phase?.duration || "No information"}
-                      </Typography>
+                      <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: theme.palette.primary.main,
+                          }}
+                        >
+                          Duration: 
+                        </Typography>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: theme.palette.text.secondary,
+                            ml: 0.5,
+                          }}
+                        >
+                          {`${phase?.durationWeeks} weeks` || phase?.duration || "No information"}
+                        </Typography>
                       </Box>
                     </Box>
                     <Box
                       sx={{
                         display: "flex",
-                        alignItems: "center",
-                        mb: 2,
                         flexDirection: "row",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: 1.5,
                         justifyContent: "space-between",
                         width: "100%",
                         position: "relative",
                         minHeight: "24px",
+                        mb: 2,
                       }}
                     >
-                      <Box>
-                      {phase.description && (
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            color: theme.palette.text.secondary,
-                            textAlign: "center",
-                            width: "max-content",
-                            maxWidth: "60%",
-                          }}
-                        >
-                          {phase.description}
-                        </Typography>
-                      )}
+                      <Box sx={{ flex: "1 1 200px", minWidth: 0 }}>
+                        {phase.description && (
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              color: theme.palette.text.secondary,
+                            }}
+                          >
+                            {phase.description}
+                          </Typography>
+                        )}
                       </Box>
                       <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
                         <Typography
@@ -617,7 +615,7 @@ function Sets() {
                   fontSize: "1.2rem",
                 }}
               >
-                Add Exercise
+                Add Exercises
               </Typography>
               <Typography
                 variant="body1"

@@ -273,10 +273,12 @@ function CreateNew() {
               width: "100%",
               zIndex: 1100,
               display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
               justifyContent: "space-between",
-              alignItems: "center",
-              py: 2,
-              px: 4,
+              alignItems: { xs: "stretch", sm: "center" },
+              py: { xs: 1.5, sm: 2 },
+              px: { xs: 2.5, sm: 4 },
+              gap: { xs: 1.5, sm: 0 },
               background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
               color: "white",
               backdropFilter: "blur(5px)",
@@ -287,18 +289,25 @@ function CreateNew() {
               <Typography
                 variant="h4"
                 fontWeight={700}
-                sx={{ letterSpacing: "-1px" }}
+                sx={{
+                  letterSpacing: "-1px",
+                  fontSize: { xs: "1.5rem", sm: "2rem", md: "2.125rem" },
+                }}
               >
                 Create a new Training Plan
               </Typography>
-              <Typography variant="body2">
+              <Typography variant="body2" sx={{ fontSize: { xs: "0.8rem", sm: "0.875rem" } }}>
                 Design a personalized training program.
               </Typography>
             </Box>
             <Button
               variant="outlined"
               onClick={() => navigate("/App")}
-              sx={{ color: "white", borderColor: "white" }}
+              sx={{
+                color: "white",
+                borderColor: "white",
+                width: { xs: "100%", sm: "auto" },
+              }}
             >
               Cancel
             </Button>
@@ -306,13 +315,13 @@ function CreateNew() {
         </HideOnScroll>
 
         {/*Paper */}
-        <Box sx={{ pt: 14, pb: 8, px: 2 }}>
+        <Box sx={{ pt: { xs: 20, sm: 14 }, pb: 8, px: 2 }}>
           {" "}
           {/* Espaçamento superior para não ficar por baixo do header fixo */}
           <Paper
             elevation={0}
             sx={{
-              p: 4,
+              p: { xs: 2.5, sm: 4 },
               borderRadius: 3,
               maxWidth: 900,
               mx: "auto",
@@ -403,7 +412,7 @@ function CreateNew() {
                     display: "grid",
                     gridTemplateColumns: {
                       xs: "1fr",
-                      md: "1fr 1fr",
+                      sm: "1fr 1fr",
                     },
                     gap: 3,
                   }}
@@ -620,7 +629,7 @@ function CreateNew() {
                               display: "grid",
                               gridTemplateColumns: {
                                 xs: "1fr",
-                                md: "1fr 1fr 1fr",
+                                sm: "1fr 1fr 1fr",
                               },
                               gap: 3,
                             }}
@@ -775,7 +784,7 @@ function CreateNew() {
                       display: "grid",
                       gridTemplateColumns: {
                         xs: "1fr",
-                        md: "1fr 1fr",
+                        sm: "1fr 1fr",
                       },
                       gap: 3,
                     }}

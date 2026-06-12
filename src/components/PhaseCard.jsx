@@ -67,7 +67,10 @@ export const PhaseCard = ({ phase, exercises }) => {
                 sx={{
                   display: "flex",
                   flexDirection: "row",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 1,
                 }}
               >
                 <Typography
@@ -100,14 +103,19 @@ export const PhaseCard = ({ phase, exercises }) => {
                 sx={{
                   display: "flex",
                   flexDirection: "row",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 1.5,
                 }}
               >
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
+                    flexWrap: "wrap",
                     justifyContent: "flex-start",
+                    alignItems: "center",
                     gap: 1.5,
                   }}
                 >
@@ -159,30 +167,35 @@ export const PhaseCard = ({ phase, exercises }) => {
               sx={{
                 display: "flex",
                 flexDirection: "row",
+                flexWrap: "wrap",
                 justifyContent: "space-between",
+                alignItems: "center",
                 mt: 1.5,
-                gap: 2,
+                gap: 1.5,
               }}
             >
-              <Typography
-                variant="body2"
-                sx={{
-                  color: theme.palette.primary.lighter,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  display: "-webkit-box",
-                  WebkitBoxOrient: "vertical",
-                  WebkitLineClamp: 1,
-                }}
-              >
-                {phase?.description ? `${phase.description}` : "No information given"}
-              </Typography>
+              <Box sx={{ flex: "1 1 200px", minWidth: 0 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: theme.palette.primary.lighter,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    display: "-webkit-box",
+                    WebkitBoxOrient: "vertical",
+                    WebkitLineClamp: 2,
+                  }}
+                >
+                  {phase?.description ? `${phase.description}` : "No information given"}
+                </Typography>
+              </Box>
               <Box
                 sx={{
                   display: "flex",
                   flexDirection: "row",
                   flexWrap: "wrap",
                   gap: 1,
+                  justifyContent: { xs: "flex-start", sm: "flex-end" },
                 }}
               >
                 {phase?.exercises?.map((e, index) => {
