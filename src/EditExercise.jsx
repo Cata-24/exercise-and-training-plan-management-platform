@@ -12,6 +12,8 @@ import {
   Stack,
   ThemeProvider,
   FormHelperText,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import createAppTheme from "./theme.js";
 
@@ -42,6 +44,7 @@ function EditExercise() {
   const exerciseToEdit = location.state?.exercise;
 
   const [validated, setValidated] = useState(false);
+  const [validationError, setValidationError] = useState("");
   const [formData, setFormData] = useState({
     name: exerciseToEdit?.name ?? "",
     exerciseType: exerciseToEdit?.exerciseType ?? "",
@@ -57,12 +60,28 @@ function EditExercise() {
   const handleSubmit = (event) => {
     event.preventDefault();
     let hasError = false;
+    let errorMsg = "";
     setValidated(true);
 
-    if (!formData.name || formData.name.trim() === "") hasError = true;
-    if (!formData.exerciseType) hasError = true;
-    if (!formData.bodyPartTarget) hasError = true;
-    if (hasError) return;
+    if (!formData.name || formData.name.trim() === "") {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please give a name to your exercise.";
+    }
+    if (!formData.exerciseType) {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please select an exercise type.";
+    }
+    if (!formData.bodyPartTarget) {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please select a target body part.";
+    }
+
+    if (hasError) {
+      if (errorMsg) {
+        setValidationError(errorMsg);
+      }
+      return;
+    }
 
     const index = exercises.findIndex((e) => e.id === exerciseToEdit?.id);
     const updatedExercise = {
@@ -102,9 +121,11 @@ function EditExercise() {
     "& .MuiInputLabel-root.Mui-focused": { color: theme.palette.primary.main },
   };
 
+  const targetBodyPartHasError = validated && !formData.bodyPartTarget;
+
   const radioSx = {
     border: "1px solid",
-    borderColor: theme.palette.grey[500],
+    borderColor: targetBodyPartHasError ? theme.palette.error.main : theme.palette.grey[500],
     borderRadius: "8px",
     px: 1,
     width: "195px",
@@ -182,11 +203,6 @@ function EditExercise() {
                   value={formData.name}
                   onChange={handleChange("name")}
                   error={validated && !formData.name}
-                  helperText={
-                    validated && !formData.name
-                      ? "Please give a name to your exercise."
-                      : ""
-                  }
                   sx={textFieldSx}
                 />
 
@@ -199,11 +215,6 @@ function EditExercise() {
                   value={formData.exerciseType || ""}
                   onChange={handleChange("exerciseType")}
                   error={validated && !formData.exerciseType}
-                  helperText={
-                    validated && !formData.exerciseType
-                      ? "Please select an exercise type."
-                      : ""
-                  }
                   sx={textFieldSx}
                 >
                   <MenuItem value="">
@@ -224,7 +235,7 @@ function EditExercise() {
                     flexDirection: "column",
                   }}
                 >
-                  <Typography sx={{ color: theme.palette.grey[500], mb: 2 }}>
+                  <Typography sx={{ color: targetBodyPartHasError ? theme.palette.error.main : theme.palette.grey[500], mb: 2 }}>
                     Target Body Part*
                   </Typography>
                   <RadioGroup
@@ -303,11 +314,6 @@ function EditExercise() {
                       />
                     </Box>
                   </RadioGroup>
-                  {validated && !formData.bodyPartTarget && (
-                    <FormHelperText error>
-                      Please select a target body part.
-                    </FormHelperText>
-                  )}
                 </Box>
 
                 {/* Equipment */}
@@ -366,6 +372,20 @@ function EditExercise() {
           </Paper>
         </Box>
       </Box>
+      <Snackbar
+        open={Boolean(validationError)}
+        autoHideDuration={4000}
+        onClose={() => setValidationError("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setValidationError("")}
+          severity="error"
+          sx={{ width: "100%" }}
+        >
+          {validationError}
+        </Alert>
+      </Snackbar>
     </ThemeProvider>
   );
 }

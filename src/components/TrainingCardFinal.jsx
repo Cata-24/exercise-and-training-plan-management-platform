@@ -27,8 +27,11 @@ export const TrainingPlan = ({
   onStartDateChange = () => {},
   notes = "",
   onNotesChange = () => {},
+  hasDateError = false,
+  scheduleErrors = {},
 }) => {
   const theme = createAppTheme();
+  const hasScheduleError = scheduleErrors?.["no-phase"] || false;
 
   const totalSessions =
     training?.phases && training.phases.length > 0
@@ -198,6 +201,7 @@ export const TrainingPlan = ({
                 startWeek={startWeek}
                 selectedDays={selectedDays[index] || []}
                 onToggleDay={(day) => onToggleDay(index, day)}
+                hasScheduleError={scheduleErrors?.[index]}
               />
             );
           })
@@ -244,7 +248,7 @@ export const TrainingPlan = ({
             <Typography
               variant="subtitle2"
               sx={{
-                color: theme.palette.primary.main,
+                color: hasScheduleError ? theme.palette.error.main : theme.palette.primary.main,
                 fontWeight: 700,
                 mb: 1,
                 fontSize: "0.85rem",
@@ -293,15 +297,21 @@ export const TrainingPlan = ({
                         : "transparent",
                       color: isSelected
                         ? "white"
+                        : hasScheduleError
+                        ? theme.palette.error.main
                         : theme.palette.primary.lighter,
                       borderColor: isSelected
                         ? theme.palette.primary.main
+                        : hasScheduleError
+                        ? theme.palette.error.main
                         : "rgba(255, 255, 255, 0.3)",
                       "&:hover": {
                         backgroundColor: isSelected
                           ? theme.palette.primary.dark
                           : "rgba(255, 255, 255, 0.05)",
-                        borderColor: theme.palette.primary.main,
+                        borderColor: hasScheduleError
+                          ? theme.palette.error.main
+                          : theme.palette.primary.main,
                         scale: 1.05,
                       },
                       transition: "all 0.15s ease",
@@ -333,39 +343,56 @@ export const TrainingPlan = ({
                   fullWidth: true,
                   required: true,
                   variant: "outlined",
+                  error: hasDateError,
                   slotProps: {
                     input: {
                       style: { color: "white" },
                     },
                     inputLabel: {
-                      style: { color: theme.palette.primary.lighter },
+                      style: {
+                        color: hasDateError
+                          ? theme.palette.error.main
+                          : theme.palette.primary.lighter,
+                      },
                     },
                   },
                   sx: {
-                    "& .MuiPickersOutlinedInput-root": {
+                    "& .MuiOutlinedInput-root, & .MuiPickersOutlinedInput-root": {
                       backgroundColor: "rgba(255, 255, 255, 0.05)",
                       transition: "all 0.3s ease",
                       borderRadius: "8px",
                       "& fieldset": {
-                        borderColor: theme.palette.grey[500],
+                        borderColor: hasDateError
+                          ? theme.palette.error.main
+                          : theme.palette.grey[500],
                       },
                       "&:hover fieldset": {
-                        borderColor: theme.palette.primary.main,
+                        borderColor: hasDateError
+                          ? theme.palette.error.main
+                          : theme.palette.primary.main,
                         filter: "brightness(1.2)",
                       },
                       "&.Mui-focused fieldset": {
-                        borderColor: theme.palette.primary.main,
+                        borderColor: hasDateError
+                          ? theme.palette.error.main
+                          : theme.palette.primary.main,
                         borderWidth: "2px",
                       },
                     },
                     "& .MuiInputLabel-root": {
-                      color: theme.palette.grey[500],
+                      color: hasDateError
+                        ? theme.palette.error.main
+                        : theme.palette.grey[500],
                     },
                     "& .MuiInputLabel-root.Mui-focused": {
-                      color: theme.palette.primary.main,
+                      color: hasDateError
+                        ? theme.palette.error.main
+                        : theme.palette.primary.main,
                     },
                     "& .MuiSvgIcon-root": {
-                        color: theme.palette.primary.main,
+                      color: hasDateError
+                        ? theme.palette.error.main
+                        : theme.palette.primary.main,
                     },
                   },
                 },

@@ -253,7 +253,7 @@ export const ExerciseSet = ({
               }}
             >
               <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Reps</Box>
-              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Reps Range</Box>
+              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Reps Range*</Box>
             </Typography>
             <Typography
               variant="body2"

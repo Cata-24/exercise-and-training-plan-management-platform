@@ -12,6 +12,8 @@ import {
   Stack,
   ThemeProvider,
   Autocomplete,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import createAppTheme from "./theme.js";
 
@@ -45,6 +47,8 @@ function Final() {
 
   const [planName, setPlanName] = useState("");
   const [selectedClient, setSelectedClient] = useState("");
+  const [validated, setValidated] = useState(false);
+  const [validationError, setValidationError] = useState("");
   const [clientInputValue, setClientInputValue] = useState("");
   const [planSchedule, setPlanSchedule] = useState({});
   const [planStartDates, setPlanStartDates] = useState({});
@@ -69,20 +73,46 @@ function Final() {
     });
   };
 
+  const getPhaseErrorsForTraining = (training) => {
+    if (!validated) return {};
+    const errors = {};
+    if (training.phases && training.phases.length > 0) {
+      for (let phaseIdx = 0; phaseIdx < training.phases.length; phaseIdx++) {
+        const phase = training.phases[phaseIdx];
+        const reqFreq = Number(phase.weeklyFrequency ?? phase.frequency ?? 0);
+        const selectedDays = planSchedule[training.id]?.[phaseIdx] || [];
+        if (selectedDays.length !== reqFreq) {
+          errors[phaseIdx] = true;
+        }
+      }
+    } else {
+      const reqFreq = Number(training.frequency ?? 0);
+      const selectedDays = planSchedule[training.id]?.["no-phase"] || [];
+      if (selectedDays.length !== reqFreq && reqFreq > 0) {
+        errors["no-phase"] = true;
+      }
+    }
+    return errors;
+  };
+
   const handleConfirmSetup = async () => {
+    let hasError = false;
+    let errorMsg = "";
+    setValidated(true);
+
     if (!planName.trim()) {
-      alert("Plan Name is mandatory.");
-      return;
+      hasError = true;
+      if (!errorMsg) errorMsg = "Plan Name is mandatory.";
     }
     if (!selectedClient.trim()) {
-      alert("Select Client is mandatory.");
-      return;
+      hasError = true;
+      if (!errorMsg) errorMsg = "Select Client is mandatory.";
     }
 
     for (const t of selectedTrainings) {
       if (!planStartDates[t.id]) {
-        alert(`Start Date is mandatory for training plan "${t.name}".`);
-        return;
+        hasError = true;
+        if (!errorMsg) errorMsg = `Start Date is mandatory for training plan "${t.name}".`;
       }
     }
 
@@ -93,22 +123,29 @@ function Final() {
           const reqFreq = Number(phase.weeklyFrequency ?? phase.frequency ?? 0);
           const selectedDays = planSchedule[t.id]?.[phaseIdx] || [];
           if (selectedDays.length !== reqFreq) {
-            alert(
-              `In plan "${t.name}", phase "${phase.name || `Phase ${phaseIdx + 1}`}" requires exactly ${reqFreq} training day(s), but you selected ${selectedDays.length}.`,
-            );
-            return;
+            hasError = true;
+            if (!errorMsg) {
+              errorMsg = `In plan "${t.name}", phase "${phase.name || `Phase ${phaseIdx + 1}`}" requires exactly ${reqFreq} training day(s), but you selected ${selectedDays.length}.`;
+            }
           }
         }
       } else {
         const reqFreq = Number(t.frequency ?? 0);
         const selectedDays = planSchedule[t.id]?.["no-phase"] || [];
-        if (selectedDays.length !== reqFreq) {
-          alert(
-            `Plan "${t.name}" requires exactly ${reqFreq} training day(s), but you selected ${selectedDays.length}.`,
-          );
-          return;
+        if (selectedDays.length !== reqFreq && reqFreq > 0) {
+          hasError = true;
+          if (!errorMsg) {
+            errorMsg = `Plan "${t.name}" requires exactly ${reqFreq} training day(s), but you selected ${selectedDays.length}.`;
+          }
         }
       }
+    }
+
+    if (hasError) {
+      if (errorMsg) {
+        setValidationError(errorMsg);
+      }
+      return;
     }
 
     const finalSetup = {
@@ -278,24 +315,35 @@ function Final() {
                 variant="outlined"
                 fullWidth
                 required
+                error={validated && !planName.trim()}
                 slotProps={{
                   input: {
                     style: { color: "white" },
                   },
                   inputLabel: {
-                    style: { color: theme.palette.primary.lighter },
+                    style: {
+                      color: (validated && !planName.trim())
+                        ? theme.palette.error.main
+                        : theme.palette.primary.lighter,
+                    },
                   },
                 }}
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     "& fieldset": {
-                      borderColor: "rgba(255, 255, 255, 0.23)",
+                      borderColor: (validated && !planName.trim())
+                        ? theme.palette.error.main
+                        : "rgba(255, 255, 255, 0.23)",
                     },
                     "&:hover fieldset": {
-                      borderColor: theme.palette.primary.main,
+                      borderColor: (validated && !planName.trim())
+                        ? theme.palette.error.main
+                        : theme.palette.primary.main,
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: theme.palette.primary.main,
+                      borderColor: (validated && !planName.trim())
+                        ? theme.palette.error.main
+                        : theme.palette.primary.main,
                     },
                   },
                 }}
@@ -397,23 +445,34 @@ function Final() {
                     variant="outlined"
                     fullWidth
                     required
+                    error={validated && !selectedClient.trim()}
                     InputProps={{
                       ...params.InputProps,
                       style: { color: "white" },
                     }}
                     InputLabelProps={{
-                      style: { color: theme.palette.primary.lighter },
+                      style: {
+                        color: (validated && !selectedClient.trim())
+                          ? theme.palette.error.main
+                          : theme.palette.primary.lighter,
+                      },
                     }}
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         "& fieldset": {
-                          borderColor: "rgba(255, 255, 255, 0.23)",
+                          borderColor: (validated && !selectedClient.trim())
+                            ? theme.palette.error.main
+                            : "rgba(255, 255, 255, 0.23)",
                         },
                         "&:hover fieldset": {
-                          borderColor: theme.palette.primary.main,
+                          borderColor: (validated && !selectedClient.trim())
+                            ? theme.palette.error.main
+                            : theme.palette.primary.main,
                         },
                         "&.Mui-focused fieldset": {
-                          borderColor: theme.palette.primary.main,
+                          borderColor: (validated && !selectedClient.trim())
+                            ? theme.palette.error.main
+                            : theme.palette.primary.main,
                         },
                       },
                     }}
@@ -486,6 +545,8 @@ function Final() {
                     prev.filter((t) => t.id !== training.id),
                   );
                 }}
+                hasDateError={validated && !planStartDates[training.id]}
+                scheduleErrors={getPhaseErrorsForTraining(training)}
               />
             ))
           ) : (
@@ -527,6 +588,20 @@ function Final() {
           )}
         </Stack>
       </Box>
+      <Snackbar
+        open={Boolean(validationError)}
+        autoHideDuration={4000}
+        onClose={() => setValidationError("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setValidationError("")}
+          severity="error"
+          sx={{ width: "100%" }}
+        >
+          {validationError}
+        </Alert>
+      </Snackbar>
     </ThemeProvider>
   );
 }

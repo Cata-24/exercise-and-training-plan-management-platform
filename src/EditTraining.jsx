@@ -14,6 +14,8 @@ import {
   Stack,
   ThemeProvider,
   IconButton,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import createAppTheme from "./theme.js";
 
@@ -70,6 +72,7 @@ function EditTraining() {
   const [execution, setExecution] = useState(trainingToEdit?.execution ?? "");
   const [durationError, setDurationError] = useState("");
   const [executionError, setExecutionError] = useState("");
+  const [validationError, setValidationError] = useState("");
   const [phaseErrors, setPhaseErrors] = useState(
     isProgressive
       ? trainingToEdit.phases.map(() => ({ duration: "", execution: "" }))
@@ -137,15 +140,23 @@ function EditTraining() {
     event.preventDefault();
     let hasError = false;
     let durationHasError = false;
+    let errorMsg = "";
+
+    if (!formData.name || formData.name.trim() === "") {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please give a name to your training plan.";
+    }
 
     if (!duration || duration.toString().trim() === "") {
       setDurationError("Please enter a duration for your training plan.");
       durationHasError = true;
       hasError = true;
+      if (!errorMsg) errorMsg = "Please enter a duration for your training plan.";
     } else if (Number(duration) <= 0 || isNaN(duration)) {
       setDurationError("Please enter a valid duration (number of weeks).");
       durationHasError = true;
       hasError = true;
+      if (!errorMsg) errorMsg = "Please enter a valid duration (number of weeks).";
     } else {
       setDurationError("");
     }
@@ -156,6 +167,9 @@ function EditTraining() {
     ) {
       setExecutionError("Please enter a valid execution time (in seconds).");
       hasError = true;
+      if (!errorMsg) errorMsg = "Please enter a valid execution time (in seconds).";
+    } else {
+      setExecutionError("");
     }
 
     const planDuration = Number(duration);
@@ -174,8 +188,10 @@ function EditTraining() {
 
           if (!phase.duration || phase.duration.toString().trim() === "") {
             errors.duration = "Please enter a duration for this phase.";
+            if (!errorMsg) errorMsg = "Please enter a duration for all phases.";
           } else if (Number(phase.duration) <= 0 || isNaN(Number(phase.duration))) {
             errors.duration = "Please enter a valid duration (number of weeks).";
+            if (!errorMsg) errorMsg = "Please enter a valid duration (number of weeks) for all phases.";
           }
 
           if (
@@ -184,6 +200,7 @@ function EditTraining() {
             (Number(phase.execution) <= 0 || isNaN(Number(phase.execution)))
           ) {
             errors.execution = "Please enter a valid execution time (in seconds).";
+            if (!errorMsg) errorMsg = "Please enter a valid execution time (in seconds) for all phases.";
           }
 
           if (
@@ -197,6 +214,7 @@ function EditTraining() {
             if (cumulativeDuration > planDuration) {
               errors.duration = "The phase duration shouldn't exceed the plan duration.";
               overflowAssigned = true;
+              if (!errorMsg) errorMsg = "The phase duration shouldn't exceed the plan duration.";
             }
           } else if (phaseHasValidDuration) {
             cumulativeDuration += phaseDurationValue;
@@ -210,8 +228,12 @@ function EditTraining() {
     if (phaseValidationErrors.some((e) => Object.keys(e).length > 0)) hasError = true;
 
     setValidated(true);
-    if (!formData.name || formData.name.trim() === "") hasError = true;
-    if (hasError) return;
+    if (hasError) {
+      if (errorMsg) {
+        setValidationError(errorMsg);
+      }
+      return;
+    }
 
     // Update the training in the array
     const index = trainings.findIndex((t) => t.id === trainingToEdit?.id);
@@ -323,11 +345,6 @@ function EditTraining() {
                   value={formData.name}
                   onChange={handleChange("name")}
                   error={validated && !formData.name}
-                  helperText={
-                    validated && !formData.name
-                      ? "Please give a name to your training plan."
-                      : ""
-                  }
                   sx={textFieldSx}
                 />
 
@@ -378,7 +395,6 @@ function EditTraining() {
                       if (durationError) setDurationError("");
                     }}
                     error={!!durationError}
-                    helperText={durationError}
                     sx={textFieldSx}
                   />
                 </Box>
@@ -474,7 +490,6 @@ function EditTraining() {
                                 handlePhaseChange(index, "duration", e.target.value)
                               }
                               error={!!phaseErrors[index]?.duration}
-                              helperText={phaseErrors[index]?.duration || ""}
                               sx={textFieldSx}
                             />
                             <TextField
@@ -507,7 +522,6 @@ function EditTraining() {
                                 handlePhaseChange(index, "execution", e.target.value)
                               }
                               error={!!phaseErrors[index]?.execution}
-                              helperText={phaseErrors[index]?.execution || ""}
                               sx={textFieldSx}
                             />
                           </Box>
@@ -560,7 +574,6 @@ function EditTraining() {
                         if (executionError) setExecutionError("");
                       }}
                       error={!!executionError}
-                      helperText={executionError}
                       sx={textFieldSx}
                     />
                   </Box>
@@ -601,6 +614,20 @@ function EditTraining() {
           </Paper>
         </Box>
       </Box>
+      <Snackbar
+        open={Boolean(validationError)}
+        autoHideDuration={4000}
+        onClose={() => setValidationError("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setValidationError("")}
+          severity="error"
+          sx={{ width: "100%" }}
+        >
+          {validationError}
+        </Alert>
+      </Snackbar>
     </ThemeProvider>
   );
 }

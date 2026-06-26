@@ -16,6 +16,7 @@ export const PhaseCardFinal = ({
   startWeek = 1,
   selectedDays = [],
   onToggleDay = () => {},
+  hasScheduleError = false,
 }) => {
   const theme = createAppTheme();
 
@@ -198,7 +199,7 @@ export const PhaseCardFinal = ({
               <Typography
                 variant="subtitle2"
                 sx={{
-                  color: theme.palette.primary.main,
+                  color: hasScheduleError ? theme.palette.error.main : theme.palette.primary.main,
                   fontWeight: 700,
                   mb: 1,
                   fontSize: "0.85rem",
@@ -238,15 +239,21 @@ export const PhaseCardFinal = ({
                             : "transparent",
                           color: isSelected
                             ? "white"
+                            : hasScheduleError
+                            ? theme.palette.error.main
                             : theme.palette.primary.lighter,
                           borderColor: isSelected
                             ? theme.palette.primary.main
+                            : hasScheduleError
+                            ? theme.palette.error.main
                             : "rgba(255, 255, 255, 0.3)",
                           "&:hover": {
                             backgroundColor: isSelected
                               ? theme.palette.primary.dark
                               : "rgba(255, 255, 255, 0.05)",
-                            borderColor: theme.palette.primary.main,
+                            borderColor: hasScheduleError
+                              ? theme.palette.error.main
+                              : theme.palette.primary.main,
                             scale: 1.05,
                           },
                           transition: "all 0.15s ease",

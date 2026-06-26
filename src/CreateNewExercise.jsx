@@ -17,6 +17,8 @@ import {
   IconButton,
   Tooltip,
   FormHelperText,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import createAppTheme from "./theme.js";
 
@@ -48,6 +50,7 @@ function CreateNewExercise() {
   const selectedExercises = location.state?.selectedExercises;
 
   const [validated, setValidated] = useState(false);
+  const [validationError, setValidationError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -63,12 +66,28 @@ function CreateNewExercise() {
   const handleSubmit = (event) => {
     event.preventDefault();
     let hasError = false;
+    let errorMsg = "";
     setValidated(true);
 
-    if (!formData.name || formData.name.trim() === "") hasError = true;
-    if (!formData.exerciseType) hasError = true;
-    if (!formData.bodyPartTarget) hasError = true;
-    if (hasError) return;
+    if (!formData.name || formData.name.trim() === "") {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please give a name to your exercise.";
+    }
+    if (!formData.exerciseType) {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please select an exercise type.";
+    }
+    if (!formData.bodyPartTarget) {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please select a target body part.";
+    }
+
+    if (hasError) {
+      if (errorMsg) {
+        setValidationError(errorMsg);
+      }
+      return;
+    }
 
     const newExercise = {
       id: Math.max(...exercises.map((e) => e.id), 0) + 1,
@@ -92,6 +111,16 @@ function CreateNewExercise() {
   };
 
   const theme = createAppTheme();
+  const targetBodyPartHasError = validated && !formData.bodyPartTarget;
+  const radioSx = {
+    border: "1px solid",
+    borderColor: targetBodyPartHasError ? theme.palette.error.main : theme.palette.grey[500],
+    borderRadius: "8px",
+    px: 1,
+    width: "195px",
+    justifyContent: "flex-start",
+    margin: 0,
+  };
 
   return (
     <ThemeProvider theme={theme}>
@@ -166,11 +195,6 @@ function CreateNewExercise() {
                   value={formData.name}
                   onChange={handleChange("name")}
                   error={validated && !formData.name}
-                  helperText={
-                    validated && !formData.name
-                      ? "Please give a name to your exercise."
-                      : ""
-                  }
                   sx={{
                     "& .MuiOutlinedInput-root": {
                       backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -206,11 +230,6 @@ function CreateNewExercise() {
                   value={formData.exerciseType}
                   onChange={handleChange("exerciseType")}
                   error={validated && !formData.exerciseType}
-                  helperText={
-                    validated && !formData.exerciseType
-                      ? "Please select an exercise type."
-                      : ""
-                  }
                   sx={{
                     "& .MuiOutlinedInput-root": {
                       backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -253,7 +272,7 @@ function CreateNewExercise() {
                     flexDirection: "column",
                   }}
                 >
-                  <Typography sx={{ color: theme.palette.grey[500], mb: 2 }}>
+                  <Typography sx={{ color: targetBodyPartHasError ? theme.palette.error.main : theme.palette.grey[500], mb: 2 }}>
                     Target Body Part*
                   </Typography>
                   <RadioGroup
@@ -274,123 +293,54 @@ function CreateNewExercise() {
                     >
                       <FormControlLabel
                         value="chest"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Chest"
                       />
                       <FormControlLabel
                         value="back"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Back"
                       />
                       <FormControlLabel
                         value="shoulders"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Shoulders"
                       />
                       <FormControlLabel
                         value="arms"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Arms"
                       />
                       <FormControlLabel
                         value="core"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Core"
                       />
                       <FormControlLabel
                         value="legs"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Legs"
                       />
                       <FormControlLabel
                         value="glutes"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Glutes"
                       />
                       <FormControlLabel
                         value="full body"
-                        sx={{
-                          border: "1px solid",
-                          borderColor: theme.palette.grey[500],
-                          borderRadius: "8px",
-                          px: 1,
-                          width: "195px",
-                          justifyContent: "flex-start",
-                          margin: 0,
-                        }}
+                        sx={radioSx}
                         control={<Radio />}
                         label="Full Body"
                       />
                     </Box>
                   </RadioGroup>
-                  {validated && !formData.bodyPartTarget && (
-                    <FormHelperText error>
-                      Please select a target body part.
-                    </FormHelperText>
-                  )}
                 </Box>
                 {/* Equipment */}
                 <TextField
@@ -485,6 +435,20 @@ function CreateNewExercise() {
           </Paper>
         </Box>
       </Box>
+      <Snackbar
+        open={Boolean(validationError)}
+        autoHideDuration={4000}
+        onClose={() => setValidationError("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setValidationError("")}
+          severity="error"
+          sx={{ width: "100%" }}
+        >
+          {validationError}
+        </Alert>
+      </Snackbar>
     </ThemeProvider>
   );
 }

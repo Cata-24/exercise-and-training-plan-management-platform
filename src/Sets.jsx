@@ -153,9 +153,9 @@ function Sets() {
             const repsMaxVal = String(set.repsMax || "").trim();
             const restTimeVal = String(set.restTime || "").trim();
 
-            if (!repsMinVal || !repsMaxVal) {
+            if (!repsMinVal && !repsMaxVal) {
               hasValidationError = true;
-            } else {
+            } else if (repsMinVal && repsMaxVal) {
               const minNum = Number(repsMinVal);
               const maxNum = Number(repsMaxVal);
               if (!isNaN(minNum) && !isNaN(maxNum) && minNum > maxNum) {
@@ -179,7 +179,7 @@ function Sets() {
       setLocalPhases(validatedPhases);
 
       if (hasValidationError) {
-        setValidationError("Reps Range (Min and Max) is mandatory for all sets. Please fill them in.");
+        setValidationError("Reps (Min or Max) is mandatory for all sets. Please fill in at least one.");
         return;
       }
 
@@ -194,9 +194,9 @@ function Sets() {
           const repsMaxVal = String(set.repsMax || "").trim();
           const restTimeVal = String(set.restTime || "").trim();
 
-          if (!repsMinVal || !repsMaxVal) {
+          if (!repsMinVal && !repsMaxVal) {
             hasValidationError = true;
-          } else {
+          } else if (repsMinVal && repsMaxVal) {
             const minNum = Number(repsMinVal);
             const maxNum = Number(repsMaxVal);
             if (!isNaN(minNum) && !isNaN(maxNum) && minNum > maxNum) {
@@ -217,7 +217,7 @@ function Sets() {
       setLocalExercises(validatedExercises);
 
       if (hasValidationError) {
-        setValidationError("Reps Range (Min and Max) is mandatory for all sets. Please fill them in.");
+        setValidationError("Reps (Min or Max) is mandatory for all sets. Please fill in at least one.");
         return;
       }
 

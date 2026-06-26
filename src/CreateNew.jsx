@@ -16,6 +16,8 @@ import {
   ThemeProvider,
   IconButton,
   Tooltip,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import createAppTheme from "./theme.js";
 
@@ -48,6 +50,7 @@ function CreateNew() {
   const [execution, setExecution] = useState(initialTraining?.execution ?? "");
   const [durationError, setDurationError] = useState("");
   const [executionError, setExecutionError] = useState("");
+  const [validationError, setValidationError] = useState("");
   const [phaseErrors, setPhaseErrors] = useState(
     initialTraining?.phases
       ? initialTraining.phases.map(() => ({ duration: "", execution: "" }))
@@ -97,15 +100,23 @@ function CreateNew() {
     event.preventDefault();
     let hasError = false;
     let durationHasError = false;
+    let errorMsg = "";
+
+    if (!formData.name || formData.name.trim() === "") {
+      hasError = true;
+      if (!errorMsg) errorMsg = "Please give a name to your training plan.";
+    }
 
     if (!duration || duration.trim() === "") {
       setDurationError("Please enter a duration for your training plan.");
       durationHasError = true;
       hasError = true;
+      if (!errorMsg) errorMsg = "Please enter a duration for your training plan.";
     } else if (Number(duration) <= 0 || isNaN(duration)) {
       setDurationError("Please enter a valid duration (number of weeks).");
       durationHasError = true;
       hasError = true;
+      if (!errorMsg) errorMsg = "Please enter a valid duration (number of weeks).";
     } else {
       setDurationError("");
     }
@@ -116,6 +127,9 @@ function CreateNew() {
     ) {
       setExecutionError("Please enter a valid execution time (in seconds).");
       hasError = true;
+      if (!errorMsg) errorMsg = "Please enter a valid execution time (in seconds).";
+    } else {
+      setExecutionError("");
     }
 
     const planDuration = Number(duration);
@@ -134,12 +148,14 @@ function CreateNew() {
 
           if (!phase.duration || phase.duration.trim() === "") {
             errors.duration = "Please enter a duration for this phase.";
+            if (!errorMsg) errorMsg = "Please enter a duration for all phases.";
           } else if (
             Number(phase.duration) <= 0 ||
             isNaN(Number(phase.duration))
           ) {
             errors.duration =
               "Please enter a valid duration (number of weeks).";
+            if (!errorMsg) errorMsg = "Please enter a valid duration (number of weeks) for all phases.";
           }
 
           if (
@@ -149,6 +165,7 @@ function CreateNew() {
           ) {
             errors.execution =
               "Please enter a valid execution time (in seconds).";
+            if (!errorMsg) errorMsg = "Please enter a valid execution time (in seconds) for all phases.";
           }
 
           if (
@@ -163,6 +180,7 @@ function CreateNew() {
               errors.duration =
                 "The phase duration shouldn't exceed the plan duration.";
               overflowAssigned = true;
+              if (!errorMsg) errorMsg = "The phase duration shouldn't exceed the plan duration.";
             }
           } else if (phaseHasValidDuration) {
             cumulativeDuration += phaseDurationValue;
@@ -182,11 +200,10 @@ function CreateNew() {
 
     setValidated(true);
 
-    if (!formData.name || formData.name.trim() === "") {
-      hasError = true;
-    }
-
     if (hasError) {
+      if (errorMsg) {
+        setValidationError(errorMsg);
+      }
       return;
     }
 
@@ -340,11 +357,6 @@ function CreateNew() {
                   value={formData.name}
                   onChange={handleChange("name")}
                   error={validated && !formData.name}
-                  helperText={
-                    validated && !formData.name
-                      ? "Please give a name to your training plan."
-                      : ""
-                  }
                   sx={{
                     "& .MuiOutlinedInput-root": {
                       backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -469,7 +481,6 @@ function CreateNew() {
                       if (durationError) setDurationError("");
                     }}
                     error={!!durationError}
-                    helperText={durationError}
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -648,7 +659,6 @@ function CreateNew() {
                                 )
                               }
                               error={!!phaseErrors[index]?.duration}
-                              helperText={phaseErrors[index]?.duration || ""}
                               sx={{
                                 "& .MuiOutlinedInput-root": {
                                   backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -738,7 +748,6 @@ function CreateNew() {
                                 )
                               }
                               error={!!phaseErrors[index]?.execution}
-                              helperText={phaseErrors[index]?.execution || ""}
                               sx={{
                                 "& .MuiOutlinedInput-root": {
                                   backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -842,7 +851,6 @@ function CreateNew() {
                         if (executionError) setExecutionError("");
                       }}
                       error={!!executionError}
-                      helperText={executionError}
                       sx={{
                         "& .MuiOutlinedInput-root": {
                           backgroundColor: "rgba(255, 255, 255, 0.05)",
@@ -911,6 +919,20 @@ function CreateNew() {
           </Paper>
         </Box>
       </Box>
+      <Snackbar
+        open={Boolean(validationError)}
+        autoHideDuration={4000}
+        onClose={() => setValidationError("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setValidationError("")}
+          severity="error"
+          sx={{ width: "100%" }}
+        >
+          {validationError}
+        </Alert>
+      </Snackbar>
     </ThemeProvider>
   );
 }

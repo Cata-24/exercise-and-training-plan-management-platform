@@ -31,18 +31,28 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
   const handleSave = () => {
     const trimmedMin = String(repsMin || "").trim();
     const trimmedMax = String(repsMax || "").trim();
-    if (!trimmedMin || !trimmedMax) {
-      alert("Reps Range (Min and Max) values are mandatory.");
+    if (!trimmedMin && !trimmedMax) {
+      alert("At least one Reps value (Min or Max) is mandatory.");
       return;
     }
-    const minNum = Number(trimmedMin);
-    const maxNum = Number(trimmedMax);
-    if (!isNaN(minNum) && !isNaN(maxNum) && minNum > maxNum) {
-      alert("Minimum reps must be less than or equal to maximum reps.");
-      return;
+    if (trimmedMin && trimmedMax) {
+      const minNum = Number(trimmedMin);
+      const maxNum = Number(trimmedMax);
+      if (!isNaN(minNum) && !isNaN(maxNum) && minNum > maxNum) {
+        alert("Minimum reps must be less than or equal to maximum reps.");
+        return;
+      }
     }
-    const finalRestTime = String(restTime || "").trim() === "" ? "90" : String(restTime || "").trim();
-    onUpdate({ repsMin: trimmedMin, repsMax: trimmedMax, weight, restTime: finalRestTime });
+    const finalRestTime =
+      String(restTime || "").trim() === ""
+        ? "90"
+        : String(restTime || "").trim();
+    onUpdate({
+      repsMin: trimmedMin,
+      repsMax: trimmedMax,
+      weight,
+      restTime: finalRestTime,
+    });
     setIsEditing(false);
   };
 
@@ -64,7 +74,8 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
         px: { xs: 1, md: 2 },
         gap: { xs: 0.5, md: 1.5 },
         background: `linear-gradient(to right, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-        boxShadow: "4px 4px 10px rgba(0, 0, 0, .1), -4px -4px 10px rgba(0, 0, 0, .1)",
+        boxShadow:
+          "4px 4px 10px rgba(0, 0, 0, .1), -4px -4px 10px rgba(0, 0, 0, .1)",
         borderRadius: 2,
         color: "white",
       }}
@@ -82,7 +93,16 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
 
       {isEditing ? (
         <>
-          <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, md: 1 }, flex: 3, justifyContent: "flex-start", flexWrap: "nowrap" }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: { xs: 0.5, md: 1 },
+              flex: 3,
+              justifyContent: "flex-start",
+              flexWrap: "nowrap",
+            }}
+          >
             <TextField
               value={repsMin}
               onChange={(e) => setRepsMin(e.target.value)}
@@ -102,7 +122,12 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
                 },
               }}
             />
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>-</Typography>
+            <Typography
+              variant="body2"
+              sx={{ fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}
+            >
+              -
+            </Typography>
             <TextField
               value={repsMax}
               onChange={(e) => setRepsMax(e.target.value)}
@@ -122,10 +147,27 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
                 },
               }}
             />
-            <Typography variant="body2" sx={{ display: { xs: "none", md: "block" }, fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>reps</Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                display: { xs: "none", md: "block" },
+                fontWeight: 600,
+                fontSize: { xs: "0.7rem", md: "0.8rem" },
+              }}
+            >
+              reps
+            </Typography>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, md: 1 }, flex: 2, justifyContent: "flex-start" }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: { xs: 0.5, md: 1 },
+              flex: 2,
+              justifyContent: "flex-start",
+            }}
+          >
             <TextField
               value={weight}
               onChange={(e) => setWeight(e.target.value)}
@@ -145,10 +187,27 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
                 },
               }}
             />
-            <Typography variant="body2" sx={{ display: { xs: "none", md: "block" }, fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>kg</Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                display: { xs: "none", md: "block" },
+                fontWeight: 600,
+                fontSize: { xs: "0.7rem", md: "0.8rem" },
+              }}
+            >
+              kg
+            </Typography>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, md: 1 }, flex: 2, justifyContent: "flex-start" }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: { xs: 0.5, md: 1 },
+              flex: 2,
+              justifyContent: "flex-start",
+            }}
+          >
             <TextField
               value={restTime}
               onChange={(e) => setRestTime(e.target.value)}
@@ -168,60 +227,144 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
                 },
               }}
             />
-            <Typography variant="body2" sx={{ display: { xs: "none", md: "block" }, fontWeight: 600, fontSize: { xs: "0.7rem", md: "0.8rem" } }}>sec</Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                display: { xs: "none", md: "block" },
+                fontWeight: 600,
+                fontSize: { xs: "0.7rem", md: "0.8rem" },
+              }}
+            >
+              sec
+            </Typography>
           </Box>
 
-          <Box sx={{ width: { xs: 65, md: 80 }, display: "flex", justifyContent: "flex-end", gap: 0.5, flexShrink: 0 }}>
-            <IconButton size="small" onClick={handleSave} sx={{ color: "#4caf50", "&:hover": { scale: 1.1 } }}>
+          <Box
+            sx={{
+              width: { xs: 65, md: 80 },
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: 0.5,
+              flexShrink: 0,
+            }}
+          >
+            <IconButton
+              size="small"
+              onClick={handleSave}
+              sx={{ color: "#4caf50", "&:hover": { scale: 1.1 } }}
+            >
               <CheckIcon fontSize="small" />
             </IconButton>
-            <IconButton size="small" onClick={handleCancel} sx={{ color: "#f44336", "&:hover": { scale: 1.1 } }}>
+            <IconButton
+              size="small"
+              onClick={handleCancel}
+              sx={{ color: "#f44336", "&:hover": { scale: 1.1 } }}
+            >
               <CloseIcon fontSize="small" />
             </IconButton>
           </Box>
         </>
       ) : (
         <>
-          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.75rem", md: "0.85rem" }, flex: 3, ml: 0.5 }}>
-            {set.repsMin && set.repsMax ? (
-              <>
-                {set.repsMin} - {set.repsMax}
-                <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>reps</Box>
-              </>
-            ) : (
-              set.repsMin || set.repsMax ? (
-                <>
-                  {set.repsMin || set.repsMax}
-                  <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>reps</Box>
-                </>
-              ) : "——"
-            )}
+          <Typography
+            variant="body2"
+            sx={{
+              fontWeight: 600,
+              fontSize: { xs: "0.75rem", md: "0.85rem" },
+              flex: 3,
+              ml: 0.5,
+            }}
+          >
+            <>
+              {set.repsMin && set.repsMax
+                ? set.repsMin === set.repsMax
+                  ? set.repsMin
+                  : `${set.repsMin} - ${set.repsMax}`
+                : set.repsMin || set.repsMax}
+              <Box
+                component="span"
+                sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}
+              >
+                reps
+              </Box>
+            </>
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.75rem", md: "0.85rem" }, flex: 2, ml: { xs: 0.5, md: 1 } }}>
+          <Typography
+            variant="body2"
+            sx={{
+              fontWeight: 600,
+              fontSize: { xs: "0.75rem", md: "0.85rem" },
+              flex: 2,
+              ml: { xs: 0.5, md: 1 },
+            }}
+          >
             {set.weight ? (
               <>
                 {set.weight}
-                <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>kg</Box>
-                <Box component="span" sx={{ display: { xs: "inline", md: "none" }, ml: 0.5 }}>kg</Box>
-                
+                <Box
+                  component="span"
+                  sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}
+                >
+                  kg
+                </Box>
+                <Box
+                  component="span"
+                  sx={{ display: { xs: "inline", md: "none" }, ml: 0.5 }}
+                >
+                  kg
+                </Box>
               </>
-            ) : `——`}
+            ) : (
+              `——`
+            )}
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: { xs: "0.75rem", md: "0.85rem" }, flex: 2, ml: 0.5 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              fontWeight: 600,
+              fontSize: { xs: "0.75rem", md: "0.85rem" },
+              flex: 2,
+              ml: 0.5,
+            }}
+          >
             {set.restTime ? (
               <>
                 {set.restTime}
-                <Box component="span" sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}>sec</Box>
-                <Box component="span" sx={{ display: { xs: "inline", md: "none" }, ml: 0.5 }}>s</Box>
+                <Box
+                  component="span"
+                  sx={{ display: { xs: "none", md: "inline" }, ml: 0.5 }}
+                >
+                  sec
+                </Box>
+                <Box
+                  component="span"
+                  sx={{ display: { xs: "inline", md: "none" }, ml: 0.5 }}
+                >
+                  s
+                </Box>
               </>
-            ) : " ——"}
+            ) : (
+              " ——"
+            )}
           </Typography>
 
-          <Box sx={{ width: { xs: 65, md: 80 }, display: "flex", justifyContent: "flex-end", gap: 0.5, flexShrink: 0 }}>
+          <Box
+            sx={{
+              width: { xs: 65, md: 80 },
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: 0.5,
+              flexShrink: 0,
+            }}
+          >
             <IconButton
               size="small"
               onClick={() => setIsEditing(true)}
-              sx={{ color: "white", transition: "all 0.2s", "&:hover": { color: theme.palette.grey[400], scale: 1.1 } }}
+              sx={{
+                color: "white",
+                transition: "all 0.2s",
+                "&:hover": { color: theme.palette.grey[400], scale: 1.1 },
+              }}
             >
               <EditIcon fontSize="small" />
             </IconButton>
@@ -229,7 +372,11 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
               <IconButton
                 size="small"
                 onClick={onRemove}
-                sx={{ color: "white", transition: "all 0.2s", "&:hover": { color: "#f44336", scale: 1.1 } }}
+                sx={{
+                  color: "white",
+                  transition: "all 0.2s",
+                  "&:hover": { color: "#f44336", scale: 1.1 },
+                }}
               >
                 <DeleteOutlineIcon fontSize="small" />
               </IconButton>
@@ -240,7 +387,6 @@ const OverviewSetRow = ({ set, index, onUpdate, onRemove, canRemove }) => {
     </Box>
   );
 };
-
 
 const OverviewExerciseSetCard = ({ exercise, onSetsChange, onRemove }) => {
   const theme = createAppTheme();
@@ -257,14 +403,47 @@ const OverviewExerciseSetCard = ({ exercise, onSetsChange, onRemove }) => {
   };
 
   return (
-    <Paper elevation={2} sx={{ width: "95%", backgroundColor: "#ffffffe5", py: 2.5, borderRadius: "8px", '&:hover': { transform: "translateY(-2px)" }, transition: "all 0.3s" }}>
+    <Paper
+      elevation={2}
+      sx={{
+        width: "95%",
+        backgroundColor: "#ffffffe5",
+        py: 2.5,
+        borderRadius: "8px",
+        "&:hover": { transform: "translateY(-2px)" },
+        transition: "all 0.3s",
+      }}
+    >
       <Stack spacing={1}>
         {/* Header */}
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", width: "100%", px: 2 }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, fontSize: "1.1rem", color: theme.palette.primary.main }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            width: "100%",
+            px: 2,
+          }}
+        >
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 700,
+              fontSize: "1.1rem",
+              color: theme.palette.primary.main,
+            }}
+          >
             {exercise?.name}
           </Typography>
-          <IconButton size="small" onClick={onRemove} sx={{ color: theme.palette.primary.main , transition: "all 0.2s", "&:hover": { color: "#f44336", scale: 1.1 }}}>
+          <IconButton
+            size="small"
+            onClick={onRemove}
+            sx={{
+              color: theme.palette.primary.main,
+              transition: "all 0.2s",
+              "&:hover": { color: "#f44336", scale: 1.1 },
+            }}
+          >
             <DeleteOutlineIcon fontSize="small" />
           </IconButton>
         </Box>
@@ -283,29 +462,80 @@ const OverviewExerciseSetCard = ({ exercise, onSetsChange, onRemove }) => {
             px: { xs: 2, md: 0 },
           }}
         >
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center", pl: { xs: 0, md: 2 } }}>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}>Type:</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 0.5,
+              alignItems: "center",
+              pl: { xs: 0, md: 2 },
+            }}
+          >
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}
+            >
+              Type:
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}
+            >
               {exercise?.exerciseType || "No information"}
             </Typography>
           </Box>
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center" }}>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}>Target Body Part:</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 0.5,
+              alignItems: "center",
+            }}
+          >
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}
+            >
+              Target Body Part:
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}
+            >
               {exercise?.targetBodyPart || "No information"}
             </Typography>
           </Box>
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 0.5, alignItems: "center", pr: { xs: 0, md: 2 } }}>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}>Total Sets:</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}>
-              {exercise.sets?.length || 0} {exercise.sets?.length === 1 ? "set" : "sets"}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 0.5,
+              alignItems: "center",
+              pr: { xs: 0, md: 2 },
+            }}
+          >
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.grey[600], fontSize: "0.80rem" }}
+            >
+              Total Sets:
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.common.black, fontSize: "0.80rem" }}
+            >
+              {exercise.sets?.length || 0}{" "}
+              {exercise.sets?.length === 1 ? "set" : "sets"}
             </Typography>
           </Box>
         </Box>
 
         {/* Series */}
         <Stack spacing={1} sx={{ mt: 2, width: "90%", alignSelf: "center" }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: theme.palette.primary.main }}>
+          <Typography
+            variant="subtitle2"
+            sx={{ fontWeight: 700, color: theme.palette.primary.main }}
+          >
             Series Configuration
           </Typography>
 
@@ -320,18 +550,81 @@ const OverviewExerciseSetCard = ({ exercise, onSetsChange, onRemove }) => {
               width: "100%",
             }}
           >
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2 }}>Set</Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 3, textAlign: "flex-start" }}>
-              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Reps</Box>
-              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Reps Range</Box>
+            <Typography
+              variant="body2"
+              sx={{
+                color: theme.palette.grey[600],
+                fontSize: "0.80rem",
+                flex: 2,
+              }}
+            >
+              Set
             </Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2, textAlign: "flex-start" }}>
-              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Weight</Box>
-              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Weight</Box>
+            <Typography
+              variant="body2"
+              sx={{
+                color: theme.palette.grey[600],
+                fontSize: "0.80rem",
+                flex: 3,
+                textAlign: "flex-start",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: { xs: "inline", md: "none" } }}
+              >
+                Reps
+              </Box>
+              <Box
+                component="span"
+                sx={{ display: { xs: "none", md: "inline" } }}
+              >
+                Reps Range*
+              </Box>
             </Typography>
-            <Typography variant="body2" sx={{ color: theme.palette.grey[600], fontSize: "0.80rem", flex: 2, textAlign: "flex-start" }}>
-              <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>Rest</Box>
-              <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>Rest Time</Box>
+            <Typography
+              variant="body2"
+              sx={{
+                color: theme.palette.grey[600],
+                fontSize: "0.80rem",
+                flex: 2,
+                textAlign: "flex-start",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: { xs: "inline", md: "none" } }}
+              >
+                Weight
+              </Box>
+              <Box
+                component="span"
+                sx={{ display: { xs: "none", md: "inline" } }}
+              >
+                Weight
+              </Box>
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                color: theme.palette.grey[600],
+                fontSize: "0.80rem",
+                flex: 2,
+                textAlign: "flex-start",
+              }}
+            >
+              <Box
+                component="span"
+                sx={{ display: { xs: "inline", md: "none" } }}
+              >
+                Rest
+              </Box>
+              <Box
+                component="span"
+                sx={{ display: { xs: "none", md: "inline" } }}
+              >
+                Rest Time
+              </Box>
             </Typography>
             <Box sx={{ width: { xs: 65, md: 80 }, flexShrink: 0 }} />
           </Box>
@@ -378,12 +671,14 @@ function SetsOverview() {
       training.phases.forEach((phase, phaseIndex) => {
         if (phase.exercises) {
           phase.exercises.forEach((ex) => {
-            const fresh = initialExercises.find((freshEx) => freshEx.id === ex.exerciseId);
+            const fresh = initialExercises.find(
+              (freshEx) => freshEx.id === ex.exerciseId,
+            );
             if (fresh) {
               list.push({
                 ...fresh,
                 phase: phaseIndex,
-                sets: ex.sets || []
+                sets: ex.sets || [],
               });
             }
           });
@@ -391,11 +686,13 @@ function SetsOverview() {
       });
     } else if (training?.exercises) {
       training.exercises.forEach((ex) => {
-        const fresh = initialExercises.find((freshEx) => freshEx.id === ex.exerciseId);
+        const fresh = initialExercises.find(
+          (freshEx) => freshEx.id === ex.exerciseId,
+        );
         if (fresh) {
           list.push({
             ...fresh,
-            sets: ex.sets || []
+            sets: ex.sets || [],
           });
         }
       });
@@ -403,13 +700,18 @@ function SetsOverview() {
     return list;
   };
 
-  const isProgressive = training?.progressive || !!(training?.phases && training?.phases.length > 0);
+  const isProgressive =
+    training?.progressive ||
+    !!(training?.phases && training?.phases.length > 0);
   const duration = training?.duration;
 
   // Helper to count total exercises
   const totalExercisesCount = useMemo(() => {
     if (isProgressive && training?.phases) {
-      return training.phases.reduce((acc, phase) => acc + (phase.exercises?.length || 0), 0);
+      return training.phases.reduce(
+        (acc, phase) => acc + (phase.exercises?.length || 0),
+        0,
+      );
     }
     return training?.exercises?.length || 0;
   }, [training, isProgressive]);
@@ -421,7 +723,7 @@ function SetsOverview() {
       return {
         ...phase,
         exercises: phase.exercises.map((ex) =>
-          ex.exerciseId === exerciseId ? { ...ex, sets: newSets } : ex
+          ex.exerciseId === exerciseId ? { ...ex, sets: newSets } : ex,
         ),
       };
     });
@@ -451,7 +753,7 @@ function SetsOverview() {
   // Standard plan exercise sets change handler
   const handleExerciseSetsChange = (exerciseId, newSets) => {
     const updatedExercises = training.exercises.map((ex) =>
-      ex.exerciseId === exerciseId ? { ...ex, sets: newSets } : ex
+      ex.exerciseId === exerciseId ? { ...ex, sets: newSets } : ex,
     );
 
     persistChanges({
@@ -462,7 +764,9 @@ function SetsOverview() {
 
   // Standard plan exercise delete handler
   const handleRemoveExercise = (exerciseId) => {
-    const updatedExercises = training.exercises.filter((ex) => ex.exerciseId !== exerciseId);
+    const updatedExercises = training.exercises.filter(
+      (ex) => ex.exerciseId !== exerciseId,
+    );
 
     persistChanges({
       ...training,
@@ -527,7 +831,14 @@ function SetsOverview() {
             <Link
               underline="hover"
               color="inherit"
-              onClick={() => navigate("/CreateNew", { state: { newTraining: training, selectedExercises: getSelectedExercisesFromTraining() } })}
+              onClick={() =>
+                navigate("/CreateNew", {
+                  state: {
+                    newTraining: training,
+                    selectedExercises: getSelectedExercisesFromTraining(),
+                  },
+                })
+              }
               sx={{ cursor: "pointer" }}
             >
               Create new training plan
@@ -535,7 +846,14 @@ function SetsOverview() {
             <Link
               underline="hover"
               color="inherit"
-              onClick={() => navigate("/Exercises", { state: { newTraining: training, selectedExercises: getSelectedExercisesFromTraining() } })}
+              onClick={() =>
+                navigate("/Exercises", {
+                  state: {
+                    newTraining: training,
+                    selectedExercises: getSelectedExercisesFromTraining(),
+                  },
+                })
+              }
               sx={{ cursor: "pointer" }}
             >
               Add Exercises
@@ -548,16 +866,26 @@ function SetsOverview() {
         </Stack>
         <Stack spacing={2.5}>
           {/* Header Section */}
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
+          >
             <Box sx={{ flex: 1 }}>
               <Typography
                 variant="h4"
                 fontWeight={700}
-                sx={{ color: theme.palette.text.primary, letterSpacing: "-1px" }}
+                sx={{
+                  color: theme.palette.text.primary,
+                  letterSpacing: "-1px",
+                }}
               >
                 Exercise Configuration
               </Typography>
-              <Typography variant="body2" sx={{ color: theme.palette.text.secondary, mt: 0.5 }}>
+              <Typography
+                variant="body2"
+                sx={{ color: theme.palette.text.secondary, mt: 0.5 }}
+              >
                 Specify the details of your exercise by configuring its sets
               </Typography>
             </Box>
@@ -593,7 +921,9 @@ function SetsOverview() {
           >
             <Box>
               <Typography variant="body2">Plan name</Typography>
-              <Typography variant="h6">{training?.name || "No information"}</Typography>
+              <Typography variant="h6">
+                {training?.name || "No information"}
+              </Typography>
             </Box>
             <Box>
               <Typography variant="body2">Duration</Typography>
@@ -612,7 +942,12 @@ function SetsOverview() {
 
         <Stack
           spacing={2}
-          sx={{ mt: 3, display: "flex", justifyContent: "center", alignItems: "center" }}
+          sx={{
+            mt: 3,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
         >
           {isProgressive && phasesWithExercises ? (
             phasesWithExercises.map((phase, phaseIndex) => (
@@ -631,7 +966,14 @@ function SetsOverview() {
                   alignItems: "center",
                 }}
               >
-                <Box sx={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+                <Box
+                  sx={{
+                    width: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                  }}
+                >
                   <Box
                     sx={{
                       display: "flex",
@@ -644,15 +986,36 @@ function SetsOverview() {
                       mb: 1,
                     }}
                   >
-                    <Typography variant="h6" sx={{ color: theme.palette.primary.main, fontWeight: 700 }}>
-                      Phase {phaseIndex + 1} - {phase.name || `Phase ${phaseIndex + 1}`}
+                    <Typography
+                      variant="h6"
+                      sx={{
+                        color: theme.palette.primary.main,
+                        fontWeight: 700,
+                      }}
+                    >
+                      Phase {phaseIndex + 1} -{" "}
+                      {phase.name || `Phase ${phaseIndex + 1}`}
                     </Typography>
-                    <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
-                      <Typography variant="body2" sx={{ color: theme.palette.primary.main }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Typography
+                        variant="body2"
+                        sx={{ color: theme.palette.primary.main }}
+                      >
                         Duration:
                       </Typography>
-                      <Typography variant="body2" sx={{ color: theme.palette.text.secondary, ml: 0.5 }}>
-                        {`${phase?.durationWeeks} weeks` || phase?.duration || "No information"}
+                      <Typography
+                        variant="body2"
+                        sx={{ color: theme.palette.text.secondary, ml: 0.5 }}
+                      >
+                        {`${phase?.durationWeeks} weeks` ||
+                          phase?.duration ||
+                          "No information"}
                       </Typography>
                     </Box>
                   </Box>
@@ -672,33 +1035,71 @@ function SetsOverview() {
                   >
                     <Box sx={{ flex: "1 1 200px", minWidth: 0 }}>
                       {phase.description && (
-                        <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: theme.palette.text.secondary }}
+                        >
                           {phase.description}
                         </Typography>
                       )}
                     </Box>
-                    <Box sx={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
-                      <Typography variant="body2" sx={{ color: theme.palette.primary.main }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Typography
+                        variant="body2"
+                        sx={{ color: theme.palette.primary.main }}
+                      >
                         Total exercises:
                       </Typography>
-                      <Typography variant="body2" sx={{ color: theme.palette.text.secondary, ml: 0.5 }}>
+                      <Typography
+                        variant="body2"
+                        sx={{ color: theme.palette.text.secondary, ml: 0.5 }}
+                      >
                         {phase?.mappedExercises?.length || 0}
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
-                <Stack spacing={2} sx={{ mt: 2, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <Stack
+                  spacing={2}
+                  sx={{
+                    mt: 2,
+                    width: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                  }}
+                >
                   {phase.mappedExercises && phase.mappedExercises.length > 0 ? (
                     phase.mappedExercises.map((exercise, idx) => (
                       <OverviewExerciseSetCard
                         key={idx}
                         exercise={exercise}
-                        onSetsChange={(newSets) => handlePhaseExerciseSetsChange(phaseIndex, exercise.id, newSets)}
-                        onRemove={() => handleRemovePhaseExercise(phaseIndex, exercise.id)}
+                        onSetsChange={(newSets) =>
+                          handlePhaseExerciseSetsChange(
+                            phaseIndex,
+                            exercise.id,
+                            newSets,
+                          )
+                        }
+                        onRemove={() =>
+                          handleRemovePhaseExercise(phaseIndex, exercise.id)
+                        }
                       />
                     ))
                   ) : (
-                    <Typography variant="body2" sx={{ color: theme.palette.text.disabled, fontStyle: "italic" }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: theme.palette.text.disabled,
+                        fontStyle: "italic",
+                      }}
+                    >
                       No exercises in this phase.
                     </Typography>
                   )}
@@ -710,12 +1111,17 @@ function SetsOverview() {
               <OverviewExerciseSetCard
                 key={index}
                 exercise={exercise}
-                onSetsChange={(newSets) => handleExerciseSetsChange(exercise.id, newSets)}
+                onSetsChange={(newSets) =>
+                  handleExerciseSetsChange(exercise.id, newSets)
+                }
                 onRemove={() => handleRemoveExercise(exercise.id)}
               />
             ))
           ) : (
-            <Typography variant="body2" sx={{ color: theme.palette.text.disabled, fontStyle: "italic" }}>
+            <Typography
+              variant="body2"
+              sx={{ color: theme.palette.text.disabled, fontStyle: "italic" }}
+            >
               No exercises added to this plan.
             </Typography>
           )}
