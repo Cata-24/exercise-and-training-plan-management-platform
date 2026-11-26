@@ -121,9 +121,11 @@ Instructors can create custom exercises or modify existing library entries with 
 Once exercises are selected, instructors configure prescribed volume, repetition ranges, target loads, and rest intervals per set.
 
 ![Set Configuration Progressive](docs/screenshots/sets-configuration-progressive.png)
+<br>
 *Set configuration interface for a progressive multi-phase plan (`/Sets`).*
 
 ![Set Configuration Standard](docs/screenshots/sets-configuration-standard.png)
+<br>
 *Set configuration interface for a standard fixed-duration plan (`/Sets`).*
 
 ---
@@ -133,9 +135,11 @@ Once exercises are selected, instructors configure prescribed volume, repetition
 The Sets Overview view provides a consolidated breakdown of all configured exercises and sets, allowing trainers to perform inline edits, modify repetition ranges, adjust weights, and update rest times before confirming the plan.
 
 ![Sets Overview with Inline Editor](docs/screenshots/sets-overview-inline-edit.png)
+<br>
 *Sets Overview view featuring inline editing, rep range validation, and set removal controls (`/SetsOverview`).*
 
 ![Sets Overview Full View](docs/screenshots/sets-overview-full.png)
+<br>
 *Complete Sets Overview page displaying all phase-grouped exercises and series.*
 
 ---
@@ -145,6 +149,7 @@ The Sets Overview view provides a consolidated breakdown of all configured exerc
 The final configuration step assigns the selected plans to a client, defines program start dates, specifies weekly training days, and attaches coaching notes.
 
 ![Client Scheduling Matrix](docs/screenshots/client-scheduling-matrix.png)
+<br>
 *Client assignment interface with day-of-the-week schedule matrix enforcing weekly frequency constraints (`/Final`).*
 
 ---
